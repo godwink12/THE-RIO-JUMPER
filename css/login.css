@@ -9,7 +9,6 @@
 
 
 nav {
-    font-family: "Space Grotesk", sans-serif;
     font-weight: bolder;
     font-size: 25px;
     display: grid;
@@ -31,7 +30,9 @@ nav {
     background-color: #FFD166;
     border: 1px;
     border-radius: 35px;
+    font-weight: bold;
     width: 130px;
+    font-family: "Space Grotesk", sans-serif;;
 }
 
 .logo {
