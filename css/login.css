@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Zen+Dots&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Stalinist+One&family=Zen+Dots&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(7, 8, 24);
+}
+
+
+nav {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: bolder;
+    font-size: 25px;
+    display: grid;
+    grid-template-columns: auto;
+    margin: 10px;
+    padding: 10px;
+    gap: 40px;
+    background-color: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
+    border-radius: 5px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.btn-main {
+    padding: 10px;
+    position: relative;
+    left: 1050px;
+    background-color: #FFD166;
+    border: 1px;
+    border-radius: 35px;
+    width: 130px;
+}
+
+.logo {
+    font-size: 15px;
+    position: absolute;
+    left: 40px;
+    color: #FFD166;
+    font-family: "Stalinist One", sans-serif;
+    margin: 15px;
+    padding: 10px
+}
