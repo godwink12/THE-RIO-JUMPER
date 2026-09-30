@@ -1,20 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Zen+Dots&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Stalinist+One&family=Zen+Dots&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 
 * {
     margin: 0;
     padding: 0;
-    background-color: rgb(7, 8, 24);
 }
 
+body {
+    background-color: rgb(7, 8, 24);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
 
 nav {
     font-weight: bolder;
     font-size: 25px;
     display: grid;
     grid-template-columns: auto;
-    margin: 10px;
-    padding: 10px;
+    margin: 15px;
+    padding: 15px;
     gap: 40px;
     background-color: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
     border-radius: 5px;
@@ -32,15 +39,96 @@ nav {
     border-radius: 35px;
     font-weight: bold;
     width: 130px;
-    font-family: "Space Grotesk", sans-serif;;
+    font-family: "Space Grotesk", sans-serif;
+    color: #1B1F3B;
+
+}
+
+.btn-main:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
 }
 
 .logo {
     font-size: 15px;
     position: absolute;
     left: 40px;
+    top: 25px;
     color: #FFD166;
     font-family: "Stalinist One", sans-serif;
-    margin: 15px;
-    padding: 10px
+}
+
+.login {
+    width: 420px;
+    padding-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(30, 41, 59, 0.45);
+    position: relative;
+    left: 427px;
+    top: 70px;
+    height: 300px;
+}
+
+.login-container {
+    color: aliceblue;
+    text-align: center;
+    justify-content: space-between;
+}
+
+.title {
+    margin: 10px;
+    padding: 20px;
+    font-family: "Press Start 2P", system-ui;
+    color: #FFD166;
+    text-shadow: 0 8px 32px#FFD166;
+    letter-spacing: 4px;
+}
+
+.login-container label {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: bolder;
+    font-size: 17px;
+}
+
+.login-container input {
+    background-color: transparent;
+    border: 2px solid rgb(198, 159, 14);
+    border-radius: 20px;
+    height: 20px;
+}
+
+
+.welcome {
+    margin: 5px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.btn-login {
+    padding: 10px;
+    background-color: #FFD166;
+    border: 1px;
+    border-radius: 35px;
+    font-weight: bold;
+    width: 130px;
+    font-family: "Space Grotesk", sans-serif;
+    color: #1B1F3B;
+}
+
+.btn-login:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
+}
+
+::placeholder {
+    position: relative;
+    left: 10px;
+    color: #242847;
 }
