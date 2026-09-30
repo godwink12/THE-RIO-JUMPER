@@ -51,6 +51,8 @@ nav {
     color: #FFD166;
 }
 
+
+
 .logo {
     font-size: 15px;
     position: absolute;
@@ -101,6 +103,7 @@ nav {
     border: 2px solid rgb(198, 159, 14);
     border-radius: 20px;
     height: 20px;
+    color: white;
 }
 
 
@@ -109,7 +112,7 @@ nav {
     font-family: "Space Grotesk", sans-serif;
 }
 
-.btn-login {
+.btn-login{
     padding: 10px;
     background-color: #FFD166;
     border: 1px;
@@ -126,6 +129,23 @@ nav {
     transition: .5s;
     color: #FFD166;
 }
+
+
+.login-container p{
+    font-family: "Space Grotesk", sans-serif;
+}
+
+a{
+    color: #1B1F3B; 
+    text-decoration: none;
+    background-color: transparent;
+}
+
+a:hover{
+    color: #FFD166;
+    transition: .5s;
+}
+
 
 ::placeholder {
     position: relative;
