@@ -10,8 +10,9 @@
 
 body {
     background-color: rgb(7, 8, 24);
-    position: relative;
-    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 html {
@@ -34,8 +35,9 @@ html {
 nav {
     font-weight: bolder;
     font-size: 25px;
-    display: grid;
-    grid-template-columns: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 15px;
     padding: 15px;
     gap: 40px;
@@ -44,6 +46,7 @@ nav {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    position: static;
 }
 
 nav ul {
@@ -203,13 +206,12 @@ nav ul a:hover {
 }
 
 .site-footer {
-    background-color: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
+    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
     border-radius: 5px;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
-    position: relative;
-    top: 129px;
+    flex-shrink: 0;
 }
 
 .site-footer p {
@@ -222,25 +224,31 @@ nav ul a:hover {
 /*-----Leaderboard----*/
 
 .leaderboard-body {
-    margin: 10px;
-    padding: 30px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
-    width: 720px;
-    height: 240px;
-    position: relative;
-    left: 258px;
-    top: 65px;
+    flex: 1;
+    max-width: 600px;
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
 }
 
 .leaderboard-body h1 {
     color: aliceblue;
     font-family: "Press Start 2P", system-ui;
     text-align: center;
+}
+
+.lcontent {
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
 }
 
 .leaderboard-body tr {
@@ -264,5 +272,139 @@ nav ul a:hover {
 }
 
 .leaderboard-body tr td {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+
+.c-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px auto;
+    width: 100%;
+    max-width: 1250px
+}
+
+
+
+/*---- Contact us page----*/
+
+.contact-card {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32 rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(30, 41, 59, 0.45);
+    flex: 1;
+    max-width: 600px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.contact-card h1 {
+    color: #FFD166;
+    font-family: "Press Start 2P", system-ui;
+    text-align: center;
+    text-shadow: 0 8px 32px#FFD166;
+    letter-spacing: 4px;
+}
+
+.content {
+    color: whitesmoke;
+    font-size: 19px;
+    text-align: center;
+}
+
+.content p {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.content h2 {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.ico i {
+    color: #FFD166;
+}
+
+/*---feedback----*/
+
+.feedback-card {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(30, 41, 59, 0.45);
+    flex: 1;
+    max-width: 600px;
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+
+}
+
+.fcontent input {
+    display: block;
+}
+
+.feedback-card h1 {
+    color: #FFD166;
+    font-family: "Press Start 2P", system-ui;
+}
+
+#feed {
+    width: 490px;
+    height: 245px;
+    position: relative;
+    left: 30px;
+    border: 2px solid #FFD166;
+    border-radius: 15px;
+    background: transparent;
+    color: aliceblue;
+}
+
+::placeholder {
+    position: relative;
+    left: 10px;
+    color: #242847;
+}
+
+.fsend {
+    padding: 10px;
+    align-items: center;
+    position: relative;
+    left: 150px;
+    top: -15px;
+    background-color: #FFD166;
+    border: 1px;
+    border-radius: 35px;
+    font-weight: bold;
+    width: 130px;
+    font-family: "Space Grotesk", sans-serif;
+    color: #1B1F3B;
+}
+
+.fsend:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
+}
+
+#email {
+    border: 2px solid #FFD166;
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+    width: 250px;
+    position: relative;
+    left: 70px;
+    top: 12px;
+}
+
+.fcontent label {
+    color: white;
     font-family: "Space Grotesk", sans-serif;
 }
