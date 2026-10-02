@@ -4,10 +4,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
     <title>Document</title>
 </head>
 
 <body>
+    <nav class="navbar">
+        <div class="logo">
+            <p>RIO The Jumper</p>
+        </div>
+
+        <div>
+            <ul>
+                <li>
+                    <a href="">Home</a>
+                    <a href="">Leaderboard</a>
+                    <a href="">Contact Us</a>
+                </li>
+            </ul>
+            <button class="btn-main">
+                LOGOUT </button>
+        </div>
+    </nav>
+
+    <section>
+        <canvas id="gameCanvas"></canvas>
+    </section>
+
+    <section>
+        <div class="instruction">
+            <h1>Game Instruction</h1>
+        </div>
+        <div class="inst-card">
+            <div class="inst">
+                <div class="mv-btn">
+                    <span class="key">&larr;</span>
+                    <span class="key">&rarr;</span>
+                    <p>Move</p>
+                </div><br>
+                <div class="J-btn">
+                    <span class="key">&uarr;</span>
+                    <p>Jump</p>
+                </div><br>
+                <div class="collect">
+                    <span class="key">E</span>
+                    <p>
+                        Open
+                    </p>
+                </div><br>
+                <div class="Rbtn">
+                    <span class="key">R</span>
+                    <p>Restart</p>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(128, 128, 128, 0.279);">
+            <p class="desc"><span style="color: #FFD166;">Goal:</span> Collect coins, avoid enemies, and reach the end
+                of the level to win. Climb onto enemies from above to defeat them.</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Column 1: About/Brand -->
+            <div class="footer-column">
+                <h3>BrandName</h3>
+                <p>Creating modern web experiences with clean code and beautiful design.</p>
+            </div>
+
+            <!-- Column 3: Contact & Legal -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Email: hello@yoursite.com</p>
+                <p>Phone: +1 (555) 019-2834</p>
+            </div>
+        </div>
+
+        <!-- Bottom Bar: Copyright & Privacy -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 BrandName. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
 
 </body>
 
