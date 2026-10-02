@@ -14,20 +14,21 @@ body {
     z-index: 1;
 }
 
-html{
+html {
     scrollbar-color: #FFD166;
     scrollbar-width: auto;
 }
 
-::-webkit-scrollbar{
+::-webkit-scrollbar {
     background-color: transparent;
     width: 12px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color:#FFD166;
-  border-radius: 6px;        
-  border: 3px solid #1a1a1a; 
+    background-color: #FFD166;
+    border-radius: 6px;
+    border: 3px solid #1a1a1a;
+    width: 15px;
 }
 
 nav {
@@ -57,8 +58,8 @@ nav ul a {
     position: relative;
     left: 655px;
     top: 15px;
-    font-size: 20px;
-    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-family: "Press Start 2P", system-ui;
     font-weight: lighter;
     margin: 10px;
     color: whitesmoke;
@@ -67,7 +68,6 @@ nav ul a {
 nav ul a:hover {
     color: #FFD166;
     transition: .5s;
-    text-decoration: underline;
 }
 
 
@@ -94,6 +94,13 @@ nav ul a:hover {
     font-family: "Space Grotesk", sans-serif;
     color: #1B1F3B;
 
+}
+
+.btn-main:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
 }
 
 
@@ -201,5 +208,61 @@ nav ul a:hover {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
+    position: relative;
+    top: 129px;
+}
 
+.site-footer p {
+    text-align: center;
+    color: #FFD166;
+    font-family: "Space Grotesk", sans-serif;
+    padding: 10px;
+}
+
+/*-----Leaderboard----*/
+
+.leaderboard-body {
+    margin: 10px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(30, 41, 59, 0.45);
+    width: 720px;
+    height: 240px;
+    position: relative;
+    left: 258px;
+    top: 65px;
+}
+
+.leaderboard-body h1 {
+    color: aliceblue;
+    font-family: "Press Start 2P", system-ui;
+    text-align: center;
+}
+
+.leaderboard-body tr {
+    color: white;
+    display: grid;
+    grid-template-columns: 40px 1fr 80px;
+    gap: 150px;
+    padding: 8px 0;
+    font-size: 22px;
+    text-align: center;
+}
+
+.leaderboard-body tr th {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: bold;
+    display: grid;
+    grid-template-columns: 40px 1fr 80px;
+    gap: 16px;
+    padding: 8px 0;
+    color: #FFD166;
+}
+
+.leaderboard-body tr td {
+    font-family: "Space Grotesk", sans-serif;
 }
