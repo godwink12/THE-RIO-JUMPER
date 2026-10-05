@@ -303,10 +303,9 @@ nav ul a:hover {
 }
 
 .contact-card h1 {
-    color: #FFD166;
+    color: white;
     font-family: "Press Start 2P", system-ui;
     text-align: center;
-    text-shadow: 0 8px 32px#FFD166;
     letter-spacing: 4px;
 }
 
@@ -350,7 +349,7 @@ nav ul a:hover {
 }
 
 .feedback-card h1 {
-    color: #FFD166;
+    color: white;
     font-family: "Press Start 2P", system-ui;
 }
 
