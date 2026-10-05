@@ -298,7 +298,7 @@ nav ul a:hover {
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
     max-width: 600px;
-    padding: 24px;
+    padding: 84px;
     box-sizing: border-box;
 }
 
@@ -307,12 +307,17 @@ nav ul a:hover {
     font-family: "Press Start 2P", system-ui;
     text-align: center;
     letter-spacing: 4px;
+    position: relative;
+    top: -60px;
 }
 
 .content {
     color: whitesmoke;
     font-size: 19px;
     text-align: center;
+    display: flex;
+    position: relative;
+    left: -70px;
 }
 
 .content p {
@@ -321,10 +326,29 @@ nav ul a:hover {
 
 .content h2 {
     font-family: "Space Grotesk", sans-serif;
+    position: relative;
+    top: -80px;
+    left: 95px;
 }
 
 .ico i {
     color: #FFD166;
+}
+
+iframe {
+    position: relative;
+    left: 50px;
+}
+
+a {
+    color: #1B1F3B;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+a:hover {
+    color: #FFD166;
+    transition: .5s;
 }
 
 /*---feedback----*/
@@ -353,57 +377,12 @@ nav ul a:hover {
     font-family: "Press Start 2P", system-ui;
 }
 
-#feed {
-    width: 490px;
-    height: 245px;
-    position: relative;
-    left: 30px;
-    border: 2px solid #FFD166;
-    border-radius: 15px;
-    background: transparent;
-    color: aliceblue;
-}
-
-::placeholder {
-    position: relative;
-    left: 10px;
-    color: #242847;
-}
-
-.fsend {
-    padding: 10px;
-    align-items: center;
-    position: relative;
-    left: 150px;
-    top: -15px;
-    background-color: #FFD166;
-    border: 1px;
-    border-radius: 35px;
-    font-weight: bold;
-    width: 130px;
-    font-family: "Space Grotesk", sans-serif;
-    color: #1B1F3B;
-}
-
-.fsend:hover {
-    background-color: transparent;
-    border: 2px solid #FFD166;
-    transition: .5s;
-    color: #FFD166;
-}
-
-#email {
-    border: 2px solid #FFD166;
-    border-radius: 5px;
-    background: transparent;
-    color: white;
-    width: 250px;
-    position: relative;
-    left: 70px;
-    top: 12px;
-}
-
-.fcontent label {
+.fcontent p {
     color: white;
     font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    text-align: center;
+    position: relative;
+    top: 60px;
+
 }

@@ -15,11 +15,13 @@ body {
     z-index: 1;
 }
 
+
 nav {
     font-weight: bolder;
     font-size: 25px;
-    display: grid;
-    grid-template-columns: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin: 15px;
     padding: 15px;
     gap: 40px;
@@ -28,12 +30,48 @@ nav {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    position: static;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    text-decoration: none;
+    display: inline;
+    position: relative;
+    left: 655px;
+    top: -5px;
+    font-size: 12px;
+    font-family: "Press Start 2P", system-ui;
+    font-weight: lighter;
+    margin: 10px;
+    color: whitesmoke;
+}
+
+nav ul a:hover {
+    color: #FFD166;
+    transition: .5s;
+}
+
+
+.logo {
+    font-size: 15px;
+    position: absolute;
+    left: 40px;
+    top: 25px;
+    color: #FFD166;
+    font-family: "Stalinist One", sans-serif;
 }
 
 .btn-main {
     padding: 10px;
+    align-items: center;
     position: relative;
-    left: 1050px;
+    top: -5px;
     background-color: #FFD166;
     border: 1px;
     border-radius: 35px;
@@ -51,20 +89,9 @@ nav {
     color: #FFD166;
 }
 
-
-
-.logo {
-    font-size: 15px;
-    position: absolute;
-    left: 40px;
-    top: 25px;
-    color: #FFD166;
-    font-family: "Stalinist One", sans-serif;
-}
-
 .login {
     width: 420px;
-    padding-bottom: 10px;
+    padding: 50px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
@@ -72,15 +99,19 @@ nav {
     -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     position: relative;
-    left: 427px;
-    top: 70px;
+    left: 407px;
+    top: 30px;
     height: 300px;
+    flex-grow: 1;
+    max-width: 600px;
 }
 
 .login-container {
     color: aliceblue;
     text-align: center;
     justify-content: space-between;
+    position: relative;
+    top: -30px;
 }
 
 .title {
@@ -104,6 +135,8 @@ nav {
     border-radius: 20px;
     height: 20px;
     color: white;
+    position: relative;
+    left: 10px;
 }
 
 
@@ -150,5 +183,5 @@ a:hover{
 ::placeholder {
     position: relative;
     left: 10px;
-    color: #242847;
+    color: #2c3473;
 }
