@@ -59,7 +59,7 @@ nav ul a {
     text-decoration: none;
     display: inline;
     position: relative;
-    left: 655px;
+    left: 555px;
     top: 15px;
     font-size: 12px;
     font-family: "Press Start 2P", system-ui;
@@ -87,7 +87,7 @@ nav ul a:hover {
     padding: 10px;
     align-items: center;
     position: relative;
-    left: 1050px;
+    left: 930px;
     top: -15px;
     background-color: #FFD166;
     border: 1px;
