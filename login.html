@@ -41,28 +41,30 @@
                     <p>Welcome to RIO The Jumper Game!</p>
                 </div>
                 <br>
+
+
                 <label for="Username">Username:</label>
-                <input type="text" placeholder="Enter your username" id="UserNameInput" name="username"><br><br>
+                <input type="text" placeholder="Enter your username" id="UserNameInput" name="username">
+                <span class="error" id="UsernameError" style="color: red;"></span><br><br>
+
                 <label for="Password">Password:</label>
                 <input type="password" placeholder="Enter your password" id="PassWordInput" name="password">
+                <span class="error" id="PasswordError" style="color: red;"></span><br><br>
 
-                <br>
                 <p style="position: relative; top: 16px; ">Don't have an account? Sign up</p>
                 <br>
                 <br>
                 <button onclick="processInput()" class="btn-login">LOGIN</button>
 
-                <p id="FeedbackPara" style="color: red;"></p>
             </div>
         </div>
     </div>
 
-    <script src="Javascript/register.js"></script>
 
     <footer class="site-footer">
         <p>&copy; 2026 Made by Godwin Kadima</p>
     </footer>
-
+    <script src="Javascript/login.js"></script>
     <img src="images/3.png" alt=""
         style="width: 100%; height: 390px; object-fit: cover; object-position: center; position: fixed; z-index: -1; top: 230px;">
 </body>

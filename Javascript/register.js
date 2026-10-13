@@ -10,39 +10,35 @@ function processInput(){
     const emailInput = document.querySelector("#EmailInput");
     const addressInput = document.querySelector("#AddressInput");
 
-
     const username = usernameInput.value;
     const password = passwordInput.value;
     const email = emailInput.value;
     const address = addressInput.value;
 
-    console.log(`Username: ${username}; password: ${password}; email: ${email}; address: ${address}`);
+    // Reset all error spans first
+    document.querySelector("#UsernameError").textContent = "";
+    document.querySelector("#PasswordError").textContent = "";
+    document.querySelector("#EmailError").textContent = "";
+    document.querySelector("#AddressError").textContent = "";
 
-
-    // Hold error messages
-
-    let errorString = "";
-
-    const feedbackPara = document.querySelector("#FeedbackPara");
-    feedbackPara.innerHTML = ""; // Reset Feedback
-
-
-    // Logic
+    let hasError = false;
 
     if(username === ""){
-        errorString += "<p>Missing username</p>"
+        document.querySelector("#UsernameError").textContent = "Missing username";
+        hasError = true;
     }
     if(password === ""){
-        errorString += "<p>Missing password</p>"
+        document.querySelector("#PasswordError").textContent = "Missing password";
+        hasError = true;
     }
     if(email === ""){
-        errorString += "<p>Missing email</p>"
+        document.querySelector("#EmailError").textContent = "Missing email";
+        hasError = true;
     }
     if(address === ""){
-        errorString += "<p>Missing Address</p>"
+        document.querySelector("#AddressError").textContent = "Missing Address";
+        hasError = true;
     }
-    if(errorString.length > 0){
-        feedbackPara.innerHTML = errorString;
-        return;
-    }
+
+    if(hasError) return;
 }
