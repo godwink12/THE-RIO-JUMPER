@@ -1,4 +1,9 @@
 
+// regex
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+
 function processInput(){
     const usernameInput = document.querySelector("#UserNameInput");
     const passwordInput = document.querySelector("#PassWordInput");

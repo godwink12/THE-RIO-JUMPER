@@ -96,10 +96,57 @@ nav ul a:hover {
     width: 130px;
     font-family: "Space Grotesk", sans-serif;
     color: #1B1F3B;
+    cursor: pointer;
 
 }
 
 .btn-main:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
+}
+
+
+/*--- Game visual ---*/
+
+.game {
+    border: 1px solid #1B1F3B;
+    border-radius: 20px;
+    background: rgba(30, 41, 59, 0.45);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    margin: 70px;
+    min-height: 600px;
+}
+
+.game-header {
+    color: #FFD166;
+    display: flex;
+    gap: 330px;
+    font-family: "Space Grotesk", sans-serif;
+    justify-content: center;
+}
+
+.game button {
+    padding: 10px;
+    align-items: center;
+    position: relative;
+    top: -15px;
+    left: 175px;
+    background-color: #FFD166;
+    border: 1px;
+    border-radius: 35px;
+    font-weight: bold;
+    width: 130px;
+    font-family: "Space Grotesk", sans-serif;
+    color: #1B1F3B;
+    cursor: pointer;
+}
+
+.game button:hover {
     background-color: transparent;
     border: 2px solid #FFD166;
     transition: .5s;
@@ -228,10 +275,10 @@ nav ul a:hover {
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /*--- make the card blurry */
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
-    max-width: 600px;
+    max-width: 600px; /*--- Make the card flexible---*/ 
     padding: 24px;
     box-sizing: border-box;
     text-align: center;
@@ -302,6 +349,7 @@ nav ul a:hover {
     box-sizing: border-box;
 }
 
+/*---Target contact page header---*/
 .contact-card h1 {
     color: white;
     font-family: "Press Start 2P", system-ui;

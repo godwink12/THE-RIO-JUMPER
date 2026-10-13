@@ -43,8 +43,8 @@ nav ul a {
     text-decoration: none;
     display: inline;
     position: relative;
-    left: 655px;
-    top: -5px;
+    left: 555px;
+    top: 15px;
     font-size: 12px;
     font-family: "Press Start 2P", system-ui;
     font-weight: lighter;
@@ -62,7 +62,7 @@ nav ul a:hover {
     font-size: 15px;
     position: absolute;
     left: 40px;
-    top: 25px;
+    top: 45px;
     color: #FFD166;
     font-family: "Stalinist One", sans-serif;
 }
@@ -71,7 +71,8 @@ nav ul a:hover {
     padding: 10px;
     align-items: center;
     position: relative;
-    top: -5px;
+    left: 930px;
+    top: -15px;
     background-color: #FFD166;
     border: 1px;
     border-radius: 35px;
@@ -79,6 +80,7 @@ nav ul a:hover {
     width: 130px;
     font-family: "Space Grotesk", sans-serif;
     color: #1B1F3B;
+    cursor: pointer;
 
 }
 
@@ -100,7 +102,7 @@ nav ul a:hover {
     background: rgba(30, 41, 59, 0.45);
     position: relative;
     left: 407px;
-    top: 30px;
+    top: -10px;
     height: 300px;
     flex-grow: 1;
     max-width: 600px;
@@ -184,4 +186,25 @@ a:hover{
     position: relative;
     left: 10px;
     color: #2c3473;
+}
+
+/*--- Footer section---*/
+
+.site-footer {
+    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
+    border-radius: 5px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
+    flex-shrink: 0;
+    position: relative;
+    top: 20px;
+    width: 100%;
+}
+
+.site-footer p {
+    text-align: center;
+    color: #FFD166;
+    font-family: "Space Grotesk", sans-serif;
+    padding: 10px;
 }
