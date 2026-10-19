@@ -13,6 +13,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    margin: 0;
 }
 
 html {
@@ -117,8 +118,8 @@ nav ul a:hover {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    padding: 30px;
-    margin: 70px;
+    padding: 10px;
+    margin: 20px auto;
     min-height: 600px;
 }
 
@@ -151,6 +152,13 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     transition: .5s;
     color: #FFD166;
+}
+
+canvas {
+    display: block;
+    /* removes small inline gap under canvas */
+    width: 100%;
+    max-width: 800px;
 }
 
 
@@ -275,10 +283,12 @@ nav ul a:hover {
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); /*--- make the card blurry */
+    -webkit-backdrop-filter: blur(12px);
+    /*--- make the card blurry */
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
-    max-width: 600px; /*--- Make the card flexible---*/ 
+    max-width: 600px;
+    /*--- Make the card flexible---*/
     padding: 24px;
     box-sizing: border-box;
     text-align: center;
