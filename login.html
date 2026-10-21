@@ -35,14 +35,14 @@
 
     <div class="login">
         <div class="login-container">
-            <div>
-                <h1 class="title">LOGIN</h1>
-                <div class="welcome">
-                    <p>Welcome to RIO The Jumper Game!</p>
-                </div>
-                <br>
 
+            <h1 class="title">LOGIN</h1>
+            <div class="welcome">
+                <p>Welcome to RIO The Jumper Game!</p>
+            </div>
+            <br>
 
+            <div id="loginPara">
                 <label for="Username">Username:</label>
                 <input type="text" placeholder="Enter your username" id="UserNameInput" name="username">
                 <span class="error" id="UsernameError" style="color: red;"></span><br><br>
@@ -54,9 +54,10 @@
                 <p style="position: relative; top: 16px; ">Don't have an account? Sign up</p>
                 <br>
                 <br>
-                <button onclick="processInput()" class="btn-login">LOGIN</button>
+                <button onclick="processInput(event)" class="btn-login">LOGIN</button>
 
             </div>
+            <p id="loginFailure" style="color: red;"></p>1
         </div>
     </div>
 

@@ -60,7 +60,7 @@ nav ul a {
     text-decoration: none;
     display: inline;
     position: relative;
-    left: 555px;
+    left: 455px;
     top: 15px;
     font-size: 12px;
     font-family: "Press Start 2P", system-ui;
@@ -118,9 +118,10 @@ nav ul a:hover {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    padding: 10px;
-    margin: 20px auto;
-    min-height: 600px;
+    padding: 30px;
+    margin: 90px;
+    min-height: 300px;
+    overflow: hidden;
 }
 
 .game-header {
@@ -136,7 +137,7 @@ nav ul a:hover {
     align-items: center;
     position: relative;
     top: -15px;
-    left: 175px;
+    left: 155px;
     background-color: #FFD166;
     border: 1px;
     border-radius: 35px;
@@ -152,13 +153,6 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     transition: .5s;
     color: #FFD166;
-}
-
-canvas {
-    display: block;
-    /* removes small inline gap under canvas */
-    width: 100%;
-    max-width: 800px;
 }
 
 
@@ -261,11 +255,11 @@ canvas {
 }
 
 .site-footer {
-    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
-    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0)); /*--- Add two backgroundcolor at the same time---*/
+    border-radius: 5px;  /*--- The Sides of the cards---*/
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
+    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37); /*--- Card shadow---*/
     flex-shrink: 0;
 }
 
@@ -283,12 +277,10 @@ canvas {
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    /*--- make the card blurry */
+    -webkit-backdrop-filter: blur(12px); /*--- make the card blurry */
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
-    max-width: 600px;
-    /*--- Make the card flexible---*/
+    max-width: 600px; /*--- Make the card flexible---*/ 
     padding: 24px;
     box-sizing: border-box;
     text-align: center;

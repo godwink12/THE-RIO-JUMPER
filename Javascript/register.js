@@ -40,5 +40,24 @@ function processInput(){
         hasError = true;
     }
 
+    
+
     if(hasError) return;
+
+    storeUser();
+}
+
+function storeUser(){
+
+    var usrObj = {};
+    usrObj.username = document.getElementById("UserNameInput").value;
+    usrObj.password = document.getElementById("PassWordInput").value;
+    usrObj.email = document.getElementById("EmailInput").value;
+    usrObj.address = document.getElementById("AddressInput").value;
+
+    //Store user
+    localStorage[usrObj.username] = JSON.stringify(usrObj);
+
+    //Inform user of result
+    document.getElementById("Result").innerHTML = "<b>Registration successful.</b>";
 }
