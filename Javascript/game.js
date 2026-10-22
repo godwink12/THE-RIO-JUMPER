@@ -91,6 +91,47 @@ class Player {
     }
 }
 
+// Enemy Class
+
+class Enemy {
+    constructor() {
+        this.position = {
+            x: 200,
+            y: 400
+        }
+
+        // enemy size
+        this.width = 59
+        this.height = 40
+        // enemy movement speed
+        this.velocity = {
+            x: 2,
+            y: 0
+        }
+    }
+
+    draw() {
+        c.fillStyle = 'blue'
+        c.fillRect(this.position.x - cameraX, this.position.y, this.width, this.height)
+    }
+
+    update(){
+        // enemy move
+        this.position.x += this.velocity.x
+        this.position.y += this.velocity.y
+
+        this.draw() // the enemy 
+
+        if (this.position.x >= 500) {
+            this.velocity.x = -2
+        } else if (this.position.x <= 200){
+            this.velocity.x = 2
+        }
+
+
+    }
+}
+
 // platform class
 class Platform {
     constructor(x, y, width, height) {
@@ -152,20 +193,31 @@ const player = new Player()
 let score = 0 // player score
 let gameActive = false // check if game started
 let cameraX = 0 // direct camera
+const enemy = new Enemy()
 
 // create platforms
 const platform = [
+    // Air platform
     new Platform(200, 290, 200, 40),
     new Platform(420, 179, 200, 40),
     new Platform(670, 300, 200, 40),
-    new Platform(-14, 440, 1200, 90), // main ground
+    new Platform(1590, 250, 490, 40),
+    new Platform(2256, 179, 200, 40),
+    new Platform(2590, 250, 490, 40),
+
+    // main ground
+    new Platform(-14, 440, 1200, 90),
+    new Platform(1255, 420, 1200, 90),
+    new Platform(3255, 420, 1200, 90),
 ]
 
 // create coins
 const coin = [
-    new Coin(100, 400),
+    new Coin(300, 200),
     new Coin(600, 50),
     new Coin(500, 390),
+    new Coin(2332, 120),
+    new Coin(2872, 120),
 ]
 
 // check which keys are pressed
@@ -192,6 +244,8 @@ function animate() {
     player.update()
     cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
+    // enemy drawing
+    enemy.update()
     // draw platforms
     for (i = 0; i < platform.length; i++) {
         platform[i].draw()
