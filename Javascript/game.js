@@ -1,4 +1,3 @@
-
 const canvas = document.querySelector('canvas') // get the canvas
 const c = canvas.getContext('2d') // use 2d to draw
 
@@ -44,7 +43,7 @@ class Player {
 
     // draw the zombie
     draw() {
-        c.drawImage(this.image, this.frame, this.row, 100, 100, this.position.x, this.position.y, this.width, this.height)
+        c.drawImage(this.image, this.frame, this.row, 100, 100, this.position.x - cameraX, this.position.y, this.width, this.height)
     }
 
     // update player movement and animation
@@ -63,12 +62,12 @@ class Player {
                 this.row = 100
                 this.frame += 100
 
-            // walking left
+                // walking left
             } else if (keys.left.pressed === true) {
                 this.frame += 100
                 this.row = 200
 
-            // standing still
+                // standing still
             } else {
                 this.frame = 100
                 this.row = 0
@@ -106,13 +105,17 @@ class Platform {
         this.height = height
 
         // Platform image
-        this.image
+        this.image = new Image()
+        this.image.src = 'images/tileset 1 - 1.png'
+
+        // used for platform
+        this.frame = 0
+        this.row = 0
     }
 
-    // draw blue platform
+    // draw platform image
     draw() {
-        c.fillStyle = 'blue'
-        c.fillRect(this.position.x, this.position.y, this.width, this.height)
+        c.drawImage(this.image, this.frame, this.row, 94, 94, this.position.x - cameraX, this.position.y, this.width, this.height)
     }
 }
 
@@ -137,23 +140,25 @@ class Coin {
     draw() {
         if (this.isCollected === false) {
             c.fillStyle = 'yellow'
-            c.fillRect(this.position.x, this.position.y, this.width, this.height)
+            c.fillRect(this.position.x - cameraX, this.position.y, this.width, this.height)
         }
     }
 }
 
+
+
 // create the player
 const player = new Player()
-
 let score = 0 // player score
 let gameActive = false // check if game started
+let cameraX = 0 // direct camera
 
 // create platforms
 const platform = [
     new Platform(200, 290, 200, 40),
     new Platform(420, 179, 200, 40),
     new Platform(670, 300, 200, 40),
-    new Platform(0, 440, 1200, 90), // main ground
+    new Platform(-14, 440, 1200, 90), // main ground
 ]
 
 // create coins
@@ -185,6 +190,7 @@ function animate() {
 
     // update player
     player.update()
+    cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
     // draw platforms
     for (i = 0; i < platform.length; i++) {
