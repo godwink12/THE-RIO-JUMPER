@@ -1,100 +1,170 @@
-const canvas = document.querySelector('canvas')
-const c = canvas.getContext('2d')
 
+const canvas = document.querySelector('canvas') // get the canvas
+const c = canvas.getContext('2d') // use 2d to draw
+
+// canvas size
 canvas.width = 1000
 canvas.height = 500
 
-const gravity = 1.5
+// background image
+const background = new Image()
+background.src = 'images/background0.png'
+
+const gravity = 1.5 // make the player fall down
+
+// player class
 class Player {
 
-    // Set the property associate with my player
     constructor() {
+        // player starting position
         this.position = {
             x: 100,
             y: 100,
         }
-        this.velocity = { // measurement for the player position
+
+        // player movement speed
+        this.velocity = {
             x: 0,
-            y: 0 // pushing the player down
+            y: 0
         }
-        this.width = 30
-        this.height = 30
+
+        // player size
+        this.width = 99
+        this.height = 100
+
+        // zombie image
+        this.image = new Image()
+        this.image.src = 'images/zombie2VS8.png'
+
+        // used for zombie animation
+        this.frame = 0
+        this.row = 0
+        this.frameCounter = 0
     }
 
-    // Define the player or Drw the player
+    // draw the zombie
     draw() {
-        c.fillStyle = 'red' // our Player color
-        c.fillRect(this.position.x, this.position.y, this.width, this.height)
+        c.drawImage(this.image, this.frame, this.row, 100, 100, this.position.x, this.position.y, this.width, this.height)
     }
+
+    // update player movement and animation
     update() {
+        // move the player
         this.position.x += this.velocity.x
         this.position.y += this.velocity.y
+
+        // count frames for animation
+        this.frameCounter++
+
+        if (this.frameCounter >= 10) {
+
+            // walking right
+            if (keys.right.pressed === true) {
+                this.row = 100
+                this.frame += 100
+
+            // walking left
+            } else if (keys.left.pressed === true) {
+                this.frame += 100
+                this.row = 200
+
+            // standing still
+            } else {
+                this.frame = 100
+                this.row = 0
+            }
+
+            // restart walking animation
+            if (this.frame > 500) {
+                this.frame = 300
+            }
+
+            // restart counter
+            this.frameCounter = 0
+        }
+
         this.draw()
 
+        // gravity
         if (this.position.y + this.height + this.velocity.y <= canvas.height)
             this.velocity.y += gravity
         else this.velocity.y = 0
     }
 }
-// platform
 
+// platform class
 class Platform {
     constructor(x, y, width, height) {
+        // platform position
         this.position = {
             x: x,
             y: y
         }
+
+        // platform size
         this.width = width
         this.height = height
+
+        // Platform image
+        this.image
     }
 
+    // draw blue platform
     draw() {
-        c.fillStyle = 'blue' // Give the color to our object
+        c.fillStyle = 'blue'
         c.fillRect(this.position.x, this.position.y, this.width, this.height)
     }
 }
-// coins Placement
 
-
+// coin class
 class Coin {
     constructor(x, y) {
+        // coin position
         this.position = {
             x: x,
             y: y
         }
+
+        // coin size
         this.width = 30
         this.height = 30
+
+        // check if coin was collected
         this.isCollected = false
     }
 
-
-
+    // draw coin if not collected
     draw() {
         if (this.isCollected === false) {
             c.fillStyle = 'yellow'
             c.fillRect(this.position.x, this.position.y, this.width, this.height)
-
         }
     }
 }
 
-
-// implement player class
-
+// create the player
 const player = new Player()
-let score = 0
-const platform = [new Platform(200, 290, 200, 40),
+
+let score = 0 // player score
+let gameActive = false // check if game started
+
+// create platforms
+const platform = [
+    new Platform(200, 290, 200, 40),
     new Platform(420, 179, 200, 40),
     new Platform(670, 300, 200, 40),
-    new Platform(0, 440, 1200, 90), // the main platform
+    new Platform(0, 440, 1200, 90), // main ground
 ]
-const coin = [new Coin(100, 400),
+
+// create coins
+const coin = [
+    new Coin(100, 400),
     new Coin(600, 50),
     new Coin(500, 390),
 ]
 
+// check which keys are pressed
 const keys = {
-
     right: {
         pressed: false
     },
@@ -103,58 +173,76 @@ const keys = {
     }
 }
 
-// animate loop
+// game loop
 function animate() {
-    requestAnimationFrame(animate)
-    c.clearRect(0, 0, canvas.width, canvas.height) // clear our canvas (shape)
+    requestAnimationFrame(animate) // keep game running
+
+    // clear old drawings
+    c.clearRect(0, 0, canvas.width, canvas.height)
+
+    // draw background
+    c.drawImage(background, 0, 0, canvas.width, canvas.height)
+
+    // update player
     player.update()
+
+    // draw platforms
     for (i = 0; i < platform.length; i++) {
         platform[i].draw()
     }
 
+    // move player left or right
     if (keys.right.pressed) {
         player.velocity.x = 5
     } else if (keys.left.pressed) {
         player.velocity.x = -5
     } else player.velocity.x = 0
 
-    // draw Coin
+    // draw coins
     for (i = 0; i < coin.length; i++) {
         coin[i].draw()
     }
 
-    // platform collision detection
+    // check platform collision
     for (i = 0; i < platform.length; i++) {
         platform[i].draw()
 
+        // stop player from falling through platform
         if (player.position.y + player.height <= platform[i].position.y && player.position.y + player.height + player.velocity.y >= platform[i].position.y && player.position.x + player.width >= platform[i].position.x && player.position.x <= platform[i].position.x + platform[i].width) {
             player.velocity.y = 0
         }
     }
-    // Coin collision detection
+
+    // check coin collision
     for (i = 0; i < coin.length; i++) {
         coin[i].draw()
 
         if (coin[i].isCollected === false) {
+
+            // check if player touches coin
             if (player.position.y + player.height >= coin[i].position.y && player.position.y <= coin[i].position.y + coin[i].height && player.position.x + player.width >= coin[i].position.x && player.position.x <= coin[i].position.x + coin[i].width) {
-                score++
-                coin[i].isCollected = true
+
+                score++ // add 1 point
+                document.querySelector('#score').textContent = score // show score
+                coin[i].isCollected = true // remove coin
             }
         }
     }
 }
-animate()
 
-// Player movement
+animate() // start game loop
 
-addEventListener('keydown', ({
-    keyCode
-}) => {
-    // Determine Which Key is pressed
-    switch (keyCode) {
+// when a key is pressed
+addEventListener('keydown', (event) => {
+    if (gameActive === true) {
+        event.preventDefault()
+    } // stop browser actions
+
+    // check which key is pressed
+    switch (event.keyCode) {
         case 38:
             console.log('Up')
-            player.velocity.y -= 13
+            player.velocity.y -= 13 // jump
             break
         case 40:
             console.log('down')
@@ -172,10 +260,11 @@ addEventListener('keydown', ({
     console.log(keys.right.pressed)
 })
 
+// when a key is released
 addEventListener('keyup', ({
     keyCode
 }) => {
-    // Determine Which Key is pressed
+    // check which key was released
     switch (keyCode) {
         case 38:
             console.log('Up')
@@ -193,5 +282,12 @@ addEventListener('keyup', ({
             keys.left.pressed = false
             break
     }
+
     console.log(keys.right.pressed)
 })
+
+// start game when clicked
+document.querySelector('.game').addEventListener('click',
+    () => {
+        gameActive = true
+    })
