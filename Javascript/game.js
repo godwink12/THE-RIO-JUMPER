@@ -85,9 +85,7 @@ class Player {
         this.draw()
 
         // gravity
-        if (this.position.y + this.height + this.velocity.y <= canvas.height)
             this.velocity.y += gravity
-        else this.velocity.y = 0
     }
 }
 
@@ -189,7 +187,7 @@ class Coin {
 }
 
 
-
+// VARIABLES
 // create the player
 const player = new Player()
 let score = 0 // player score
@@ -238,28 +236,37 @@ const keys = {
     }
 }
 
+const finishX = 3570
+let startTime = performance.now()
+let finalTime = null
+
+
 // game loop
 function animate() {
 
     // clear old drawings
     c.clearRect(0, 0, canvas.width, canvas.height)
-
     // draw background
     c.drawImage(background, 0, 0, canvas.width, canvas.height)
+
+    // Timer
+    let elapsedTime = (performance.now() - startTime) / 1000
+    c.font = "25px Arial"
+    c.fillStyle = "black"
+    c.textAlign = "right"
+    c.fillText("Time: " + elapsedTime.toFixed(1) + "s", 980, 40)
+    
 
     // update player
     player.update()
     cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
     // display number of hearts
+    c.font = "30px Arial"
+    c.textAlign = "left"
     c.fillText("❤️".repeat(heart), 20, 40)
 
 
-
-    // draw platforms
-    for (i = 0; i < platform.length; i++) {
-        platform[i].draw()
-    }
 
     // move player left or right
     if (keys.right.pressed) {
@@ -285,7 +292,6 @@ function animate() {
 
     // check coin collision
     for (i = 0; i < coin.length; i++) {
-        coin[i].draw()
 
         if (coin[i].isCollected === false) {
 
@@ -297,6 +303,30 @@ function animate() {
                 coin[i].isCollected = true // remove coin
             }
         }
+    }
+
+
+        // finish line
+    c.fillStyle = "white"
+    c.fillRect(finishX - cameraX, 300, 10, 130)
+
+    let allCoinsCollected = true
+    for(let i=0 ; i < coin.length; i++){
+        if(coin[i].isCollected === false){
+            allCoinsCollected = false
+        }
+    }
+    if (allCoinsCollected && player.position.x + player.width >= finishX && player.position.x <= finishX + 10 && player.position.y + player.height >= 300 && player.position.y <= 430){
+        c.font = "60px Arial"
+        c.textAlign ="center"
+        c.fillStyle = "black"
+        c.fillText("YOU WIN", 500, 250)
+        finalTime = elapsedTime
+        c.font = "30px Arial"
+        c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310 )
+        
+
+        return
     }
 
     // check enemy collision
@@ -318,17 +348,29 @@ function animate() {
     }
 
     // check heart
+    if(player.position.y > canvas.height){
+        player.position.x = 100
+        player.position.y = 100
+        player.velocity.x = 0
+        player.velocity.y = 0
+        cameraX = 0
+
+        heart -= 1
+    }
     if (heart === 0) {
-        c.font = "30px Arial" 
-        c.textAlign ="left"
+        c.font = "60px Arial" 
+        c.textAlign ="center"
         c.fillText("GAME OVER", 500, 250) // Display Game over text
         return // end game 
     }
+
 
     requestAnimationFrame(animate) // keep game running
 }
 
 animate() // start game loop
+
+
 
 // when a key is pressed
 addEventListener('keydown', (event) => {
@@ -369,7 +411,6 @@ addEventListener('keydown', (event) => {
         for( let i = 0; i < coin.length;i++){
             coin[i].isCollected = false
         }
-
         score = 0
         document.querySelector('#score').textContent = score 
 
@@ -385,6 +426,9 @@ addEventListener('keydown', (event) => {
         }
 
         canTakeDamage = true
+        startTime = performance.now()
+        finalTime = null
+
         animate()
     }
 
