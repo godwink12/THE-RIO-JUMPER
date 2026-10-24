@@ -94,10 +94,10 @@ class Player {
 // Enemy Class
 
 class Enemy {
-    constructor() {
+    constructor(x, y) {
         this.position = {
-            x: 200,
-            y: 400
+            x: x,
+            y: y
         }
 
         // enemy size
@@ -108,6 +108,8 @@ class Enemy {
             x: 2,
             y: 0
         }
+        // 
+        this.isDefeated = false
     }
 
     draw() {
@@ -115,7 +117,7 @@ class Enemy {
         c.fillRect(this.position.x - cameraX, this.position.y, this.width, this.height)
     }
 
-    update(){
+    update() {
         // enemy move
         this.position.x += this.velocity.x
         this.position.y += this.velocity.y
@@ -124,7 +126,7 @@ class Enemy {
 
         if (this.position.x >= 500) {
             this.velocity.x = -2
-        } else if (this.position.x <= 200){
+        } else if (this.position.x <= 200) {
             this.velocity.x = 2
         }
 
@@ -191,9 +193,15 @@ class Coin {
 // create the player
 const player = new Player()
 let score = 0 // player score
+let heart = 3 // number of Player chances
+let canTakeDamage = true // player can take damage 
 let gameActive = false // check if game started
 let cameraX = 0 // direct camera
-const enemy = new Enemy()
+
+// create enemy's
+const enemy = [new Enemy(200, 400),
+    new Enemy(1200, 400),
+]
 
 // create platforms
 const platform = [
@@ -232,7 +240,6 @@ const keys = {
 
 // game loop
 function animate() {
-    requestAnimationFrame(animate) // keep game running
 
     // clear old drawings
     c.clearRect(0, 0, canvas.width, canvas.height)
@@ -244,8 +251,11 @@ function animate() {
     player.update()
     cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
-    // enemy drawing
-    enemy.update()
+    // display number of hearts
+    c.fillText("❤️".repeat(heart), 20, 40)
+
+
+
     // draw platforms
     for (i = 0; i < platform.length; i++) {
         platform[i].draw()
@@ -288,6 +298,34 @@ function animate() {
             }
         }
     }
+
+    // check enemy collision
+    for (i = 0; i < enemy.length; i++) {
+        enemy[i].update()
+
+        if (enemy[i].isDefeated === false) {
+            if (player.position.y + player.height >= enemy[i].position.y && player.position.y <= enemy[i].position.y + enemy[i].height && player.position.x + player.width >= enemy[i].position.x && player.position.x <= enemy[i].position.x + enemy[i].width) {
+
+                if (canTakeDamage === true) {
+                    heart -= 1
+                    canTakeDamage = false // player don't take damage after getting hit
+                    setTimeout(() => {
+                        canTakeDamage = true
+                    }, 1000)
+                }
+            }
+        }
+    }
+
+    // check heart
+    if (heart === 0) {
+        c.font = "30px Arial" 
+        c.textAlign ="left"
+        c.fillText("GAME OVER", 500, 250) // Display Game over text
+        return // end game 
+    }
+
+    requestAnimationFrame(animate) // keep game running
 }
 
 animate() // start game loop
@@ -315,6 +353,39 @@ addEventListener('keydown', (event) => {
             console.log('left')
             keys.left.pressed = true
             break
+    }
+
+    // restart game after losing
+    if( event.key === "r" && heart===0) {
+        heart = 3
+        player.position.x = 100
+        player.position.y = 100
+
+        player.velocity.x = 0
+        player.velocity.y = 0
+
+        cameraX = 0
+
+        for( let i = 0; i < coin.length;i++){
+            coin[i].isCollected = false
+        }
+
+        score = 0
+        document.querySelector('#score').textContent = score 
+
+        for( let i = 0; i < enemy.length;i++ ){
+            
+            if( i === 0){
+                enemy[i].position.x = 200
+                enemy[i].velocity.x = 2
+            } else {
+                enemy[i].position.x = 1200
+                enemy[i].velocity.x = 2
+            }
+        }
+
+        canTakeDamage = true
+        animate()
     }
 
     console.log(keys.right.pressed)
