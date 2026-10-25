@@ -108,6 +108,10 @@ nav ul a:hover {
     color: #FFD166;
 }
 
+#logoutBtn {
+    display: none;
+}
+
 
 /*--- Game visual ---*/
 

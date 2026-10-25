@@ -25,8 +25,6 @@ function processInput(event) {
     }
     if (hasError) return;
 
-    login();
-
     const success = login();
 
     // 3. Redirect immediately
@@ -44,7 +42,7 @@ function login() {
     // Check If user account exists
     if (localStorage[username] === undefined) {
         document.getElementById("loginFailure").innerHTML = "Username Not found. Do you have an account?"
-        return;
+        return false;
     } else {
         let usrObj = JSON.parse(localStorage[username]);
         let password = document.getElementById("PassWordInput").value;
@@ -52,8 +50,10 @@ function login() {
             document.getElementById("loginPara").innerHTML = usrObj.username + "logged in.";
             document.getElementById("loginFailure").innerHTML = "";
             sessionStorage.loggedInUsrusername = usrObj.username;
+            return true
         } else {
             document.getElementById("loginFailure").innerHTML = "Password not correct.Please try again.";
+            return false
         }
     }
 }
