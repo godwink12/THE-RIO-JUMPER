@@ -55,6 +55,11 @@ function storeUser(){
     usrObj.email = document.getElementById("EmailInput").value;
     usrObj.address = document.getElementById("AddressInput").value;
 
+    if ( localStorage.getItem(usrObj.username) !== null){
+       document.getElementById("Result").innerHTML = "<b>Username already exists!!!</b>"
+
+       return
+    }
     //Store user
     localStorage[usrObj.username] = JSON.stringify(usrObj);
 
