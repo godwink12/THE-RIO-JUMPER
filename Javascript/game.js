@@ -324,7 +324,6 @@ function animate() {
         finalTime = elapsedTime
         c.font = "30px Arial"
         c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310 )
-        
 
         return
     }
