@@ -44,7 +44,6 @@ nav {
     gap: 40px;
     background-color: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
     border-radius: 5px;
-    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     position: static;
@@ -120,7 +119,6 @@ nav ul a:hover {
     border-radius: 20px;
     background: rgba(30, 41, 59, 0.45);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     padding: 30px;
     margin: 90px;
@@ -177,7 +175,6 @@ nav ul a:hover {
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     text-align: center;
     font-size: 30px;
@@ -198,7 +195,6 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     border-radius: 20px;
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     width: 210px;
     text-align: right;
@@ -209,7 +205,6 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     border-radius: 20px;
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     width: 150px;
     text-align: right;
@@ -220,7 +215,6 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     border-radius: 20px;
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     width: 150px;
     text-align: right;
@@ -231,7 +225,6 @@ nav ul a:hover {
     border: 2px solid #FFD166;
     border-radius: 20px;
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     width: 150px;
     text-align: right;
@@ -261,7 +254,6 @@ nav ul a:hover {
 .site-footer {
     background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0)); /*--- Add two backgroundcolor at the same time---*/
     border-radius: 5px;  /*--- The Sides of the cards---*/
-    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37); /*--- Card shadow---*/
     flex-shrink: 0;
@@ -280,8 +272,7 @@ nav ul a:hover {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); /*--- make the card blurry */
+    backdrop-filter: blur(12px); /*--- make the card blurry */
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
     max-width: 600px; /*--- Make the card flexible---*/ 
@@ -347,7 +338,6 @@ nav ul a:hover {
     border-radius: 20px;
     box-shadow: 0 8px 32 rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
     max-width: 600px;
@@ -412,7 +402,6 @@ a:hover {
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
     max-width: 600px;
@@ -440,3 +429,127 @@ a:hover {
     top: 60px;
 
 }
+
+/*--- Login section ---*/
+.login {
+    width: 420px;
+    padding: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    background: rgba(30, 41, 59, 0.45);
+    position: relative;
+    left: 407px;
+    top: -10px;
+    height: 300px;
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+.login-container {
+    color: aliceblue;
+    text-align: center;
+    justify-content: space-between;
+    position: relative;
+    top: -30px;
+}
+
+.title {
+    margin: 10px;
+    padding: 20px;
+    font-family: "Press Start 2P", system-ui;
+    color: #FFD166;
+    text-shadow: 0 8px 32px#FFD166;
+    letter-spacing: 4px;
+}
+
+.login-container label {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: bolder;
+    font-size: 17px;
+}
+
+.login-container input {
+    background-color: transparent;
+    border: 2px solid rgb(198, 159, 14);
+    border-radius: 20px;
+    height: 20px;
+    color: white;
+    position: relative;
+    left: 10px;
+}
+
+
+.welcome {
+    margin: 5px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.btn-login{
+    padding: 10px;
+    background-color: #FFD166;
+    border: 1px;
+    border-radius: 35px;
+    font-weight: bold;
+    width: 130px;
+    font-family: "Space Grotesk", sans-serif;
+    color: #1B1F3B;
+}
+
+.btn-login:hover {
+    background-color: transparent;
+    border: 2px solid #FFD166;
+    transition: .5s;
+    color: #FFD166;
+}
+
+
+.login-container p{
+    font-family: "Space Grotesk", sans-serif;
+}
+
+a{
+    color: #1B1F3B; 
+    text-decoration: none;
+    background-color: transparent;
+}
+
+a:hover{
+    color: #FFD166;
+    transition: .5s;
+}
+
+
+::placeholder {
+    position: relative;
+    left: 10px;
+    color: #2c3473;
+}
+
+/*--- Footer section---*/
+
+.site-footer {
+    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
+    border-radius: 5px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
+    flex-shrink: 0;
+    position: relative;
+    top: 20px;
+    width: 100%;
+}
+
+.site-footer p {
+    text-align: center;
+    color: #FFD166;
+    font-family: "Space Grotesk", sans-serif;
+    padding: 10px;
+}
+
+.error{
+    position: relative;
+    left: 20px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
