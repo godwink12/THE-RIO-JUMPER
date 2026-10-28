@@ -252,10 +252,13 @@ nav ul a:hover {
 }
 
 .site-footer {
-    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0)); /*--- Add two backgroundcolor at the same time---*/
-    border-radius: 5px;  /*--- The Sides of the cards---*/
+    background: linear-gradient(135deg, rgba(230, 11, 153, 0.1), rgba(169, 10, 242, 0));
+    /*--- Add two backgroundcolor at the same time---*/
+    border-radius: 5px;
+    /*--- The Sides of the cards---*/
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37); /*--- Card shadow---*/
+    box-shadow: 0 0 32px 8px rgba(0, 0, 0, 0.37);
+    /*--- Card shadow---*/
     flex-shrink: 0;
 }
 
@@ -272,10 +275,12 @@ nav ul a:hover {
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px); /*--- make the card blurry */
+    backdrop-filter: blur(12px);
+    /*--- make the card blurry */
     background: rgba(30, 41, 59, 0.45);
     flex: 1;
-    max-width: 600px; /*--- Make the card flexible---*/ 
+    max-width: 600px;
+    /*--- Make the card flexible---*/
     padding: 24px;
     box-sizing: border-box;
     text-align: center;
@@ -364,9 +369,6 @@ nav ul a:hover {
     left: -70px;
 }
 
-.content p {
-    font-family: "Space Grotesk", sans-serif;
-}
 
 .content h2 {
     font-family: "Space Grotesk", sans-serif;
@@ -374,14 +376,51 @@ nav ul a:hover {
     top: -80px;
     left: 95px;
 }
+.subtitle {
+    color: #fffdfd;
+    position: absolute;
+    top: 65px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.connect h2{
+    position: absolute;
+    top: 10px;
+    left: 30px;
+    color: #FFD166;;
+}
+
+.loc {
+    color: #FFD166;
+}
+.connect p {
+    position: absolute;
+    top: 40px;
+    left: 30px;
+    font-size: 14px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.ico {
+    position: relative;
+    top: 99px;
+    left: 55px;
+    font-size: 40px;
+    color: #444;
+}
 
 .ico i {
     color: #FFD166;
 }
 
+.ico i:hover {
+    color: #f3f3f4;
+    transition: .5s;
+}
+
 iframe {
     position: relative;
-    left: 50px;
+    left: 355px;
 }
 
 a {
@@ -486,7 +525,7 @@ a:hover {
     font-family: "Space Grotesk", sans-serif;
 }
 
-.btn-login{
+.btn-login {
     padding: 10px;
     background-color: #FFD166;
     border: 1px;
@@ -505,17 +544,17 @@ a:hover {
 }
 
 
-.login-container p{
+.login-container p {
     font-family: "Space Grotesk", sans-serif;
 }
 
-a{
-    color: #1B1F3B; 
+a {
+    color: #1B1F3B;
     text-decoration: none;
     background-color: transparent;
 }
 
-a:hover{
+a:hover {
     color: #FFD166;
     transition: .5s;
 }
@@ -547,9 +586,8 @@ a:hover{
     padding: 10px;
 }
 
-.error{
+.error {
     position: relative;
     left: 20px;
     font-family: "Space Grotesk", sans-serif;
 }
-
