@@ -85,18 +85,20 @@ class Player {
         this.draw()
 
         // gravity
-            this.velocity.y += gravity
+        this.velocity.y += gravity
     }
 }
 
 // Enemy Class
 
 class Enemy {
-    constructor(x, y) {
+    constructor(x, y, minX, maxX) {
         this.position = {
             x: x,
             y: y
         }
+        this.minX = minX
+        this.maxX = maxX
 
         // enemy size
         this.width = 59
@@ -122,9 +124,9 @@ class Enemy {
 
         this.draw() // the enemy 
 
-        if (this.position.x >= 500) {
+        if (this.position.x >= this.maxX) {
             this.velocity.x = -2
-        } else if (this.position.x <= 200) {
+        } else if (this.position.x <= this.minX) {
             this.velocity.x = 2
         }
 
@@ -195,35 +197,110 @@ let heart = 3 // number of Player chances
 let canTakeDamage = true // player can take damage 
 let gameActive = false // check if game started
 let cameraX = 0 // direct camera
+let currentLevel = 1
+
+function loadLevel(level) {
+    document.querySelector("#levelNumber").textContent = level
+    if (level === 1) {
+        platform = [
+            // Air platform
+            new Platform(200, 290, 200, 40),
+            new Platform(420, 179, 200, 40),
+            new Platform(670, 300, 200, 40),
+            new Platform(1590, 250, 490, 40),
+            new Platform(2256, 179, 200, 40),
+            new Platform(2590, 250, 490, 40),
+
+            // main ground
+            new Platform(-14, 440, 1200, 90),
+            new Platform(1255, 420, 1200, 90),
+            new Platform(3255, 420, 1200, 90),
+        ]
+
+        enemy = [
+            new Enemy(200, 400, 200, 500),
+            new Enemy(1200, 400, 1200, 1500),
+        ]
+
+        coin = [
+            new Coin(300, 200),
+            new Coin(600, 50),
+            new Coin(500, 390),
+            new Coin(2332, 120),
+            new Coin(2872, 120),
+        ]
+
+        finishX = 3570
+    } else if (level === 2) {
+        platform = [ // main ground
+            new Platform(-14, 440, 1200, 90),
+            new Platform(1386, 440, 800, 90),
+            new Platform(2386, 420, 650, 90),
+            new Platform(3236, 440, 700, 90),
+            new Platform(4136, 420, 1000, 90),
+
+            //Air platform
+            new Platform(350, 310, 200, 40),
+            new Platform(700, 220, 180, 40),
+            new Platform(1550, 300, 200, 40),
+            new Platform(1900, 220, 180, 40),
+            new Platform(2500, 280, 200, 40),
+            new Platform(2800, 190, 180, 40),
+            new Platform(3400, 300, 200, 40),
+            new Platform(3750, 210, 180, 40),
+            new Platform(4350, 290, 200, 40),
+            new Platform(4650, 200, 180, 40),
+        ]
+
+        enemy = [
+            new Enemy(500, 400, 300, 800),
+            new Enemy(1700, 400, 1500, 2000),
+            new Enemy(3500, 400, 3300, 3800),
+        ]
+
+        coin = [
+            new Coin(430, 260),
+            new Coin(770, 170),
+            new Coin(1630, 250),
+            new Coin(1980, 170),
+            new Coin(2880, 140),
+            new Coin(3830, 160),
+            new Coin(4730, 150),
+        ]
+
+        finishX = 5000
+
+    }
+}
 
 // create enemy's
-const enemy = [new Enemy(200, 400),
-    new Enemy(1200, 400),
+let enemy = [ //new Enemy(200, 400),
+    //new Enemy(1200, 400),
 ]
 
 // create platforms
-const platform = [
+let platform = [
     // Air platform
-    new Platform(200, 290, 200, 40),
-    new Platform(420, 179, 200, 40),
-    new Platform(670, 300, 200, 40),
-    new Platform(1590, 250, 490, 40),
-    new Platform(2256, 179, 200, 40),
-    new Platform(2590, 250, 490, 40),
+    // new Platform(200, 290, 200, 40),
+    //new Platform(420, 179, 200, 40),
+    //new Platform(670, 300, 200, 40),
+    //new Platform(1590, 250, 490, 40),
+    //new Platform(2256, 179, 200, 40),
+    //new Platform(2590, 250, 490, 40),
 
     // main ground
-    new Platform(-14, 440, 1200, 90),
-    new Platform(1255, 420, 1200, 90),
-    new Platform(3255, 420, 1200, 90),
+    //new Platform(-14, 440, 1200, 90),
+    //new Platform(1255, 420, 1200, 90),
+    //new Platform(3255, 420, 1200, 90),
 ]
 
 // create coins
-const coin = [
-    new Coin(300, 200),
-    new Coin(600, 50),
-    new Coin(500, 390),
-    new Coin(2332, 120),
-    new Coin(2872, 120),
+let coin = [
+    //new Coin(300, 200),
+    //new Coin(600, 50),
+    //new Coin(500, 390),
+    //new Coin(2332, 120),
+    //new Coin(2872, 120),
 ]
 
 // check which keys are pressed
@@ -236,7 +313,7 @@ const keys = {
     }
 }
 
-const finishX = 3570
+let finishX = 3570
 let startTime = performance.now()
 let finalTime = null
 
@@ -255,10 +332,11 @@ function animate() {
     c.fillStyle = "black"
     c.textAlign = "right"
     c.fillText("Time: " + elapsedTime.toFixed(1) + "s", 980, 40)
-    
+
 
     // update player
     player.update()
+    console.log(player.position.y)
     cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
     // display number of hearts
@@ -306,24 +384,37 @@ function animate() {
     }
 
 
-        // finish line
+    // finish line
     c.fillStyle = "white"
     c.fillRect(finishX - cameraX, 300, 10, 130)
 
     let allCoinsCollected = true
-    for(let i=0 ; i < coin.length; i++){
-        if(coin[i].isCollected === false){
+    for (let i = 0; i < coin.length; i++) {
+        if (coin[i].isCollected === false) {
             allCoinsCollected = false
         }
     }
-    if (allCoinsCollected && player.position.x + player.width >= finishX && player.position.x <= finishX + 10 && player.position.y + player.height >= 300 && player.position.y <= 430){
+    if (allCoinsCollected && player.position.x + player.width >= finishX && player.position.x <= finishX + 10 && player.position.y + player.height >= 300 && player.position.y <= 430) {
         c.font = "60px Arial"
-        c.textAlign ="center"
+        c.textAlign = "center"
         c.fillStyle = "black"
+        if (currentLevel === 1) {
+            currentLevel += 1
+            loadLevel(currentLevel)
+            player.position.x = 100
+            player.position.y = 100
+            player.velocity.x = 0
+            player.velocity.y = 0
+
+            cameraX = 0
+
+            requestAnimationFrame(animate)
+            return
+        }
         c.fillText("YOU WIN", 500, 250)
         finalTime = elapsedTime
         c.font = "30px Arial"
-        c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310 )
+        c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310)
 
         return
     }
@@ -347,7 +438,7 @@ function animate() {
     }
 
     // check heart
-    if(player.position.y > canvas.height){
+    if (player.position.y > canvas.height) {
         player.position.x = 100
         player.position.y = 100
         player.velocity.x = 0
@@ -357,8 +448,8 @@ function animate() {
         heart -= 1
     }
     if (heart === 0) {
-        c.font = "60px Arial" 
-        c.textAlign ="center"
+        c.font = "60px Arial"
+        c.textAlign = "center"
         c.fillText("GAME OVER", 500, 250) // Display Game over text
         return // end game 
     }
@@ -367,6 +458,7 @@ function animate() {
     requestAnimationFrame(animate) // keep game running
 }
 
+loadLevel(currentLevel)
 animate() // start game loop
 
 
@@ -396,8 +488,20 @@ addEventListener('keydown', (event) => {
             break
     }
 
+    if (event.key === "2") {
+        currentLevel = 2
+
+        loadLevel(currentLevel)
+
+        player.position.x = 100
+        player.position.y = 100
+        player.velocity.x = 0
+        player.velocity.y = 0
+        cameraX = 0
+
+    }
     // restart game after losing
-    if( event.key === "r" && heart===0) {
+    if (event.key === "r" && heart === 0) {
         heart = 3
         player.position.x = 100
         player.position.y = 100
@@ -407,22 +511,8 @@ addEventListener('keydown', (event) => {
 
         cameraX = 0
 
-        for( let i = 0; i < coin.length;i++){
-            coin[i].isCollected = false
-        }
         score = 0
-        document.querySelector('#score').textContent = score 
-
-        for( let i = 0; i < enemy.length;i++ ){
-            
-            if( i === 0){
-                enemy[i].position.x = 200
-                enemy[i].velocity.x = 2
-            } else {
-                enemy[i].position.x = 1200
-                enemy[i].velocity.x = 2
-            }
-        }
+        document.querySelector('#score').textContent = score
 
         canTakeDamage = true
         startTime = performance.now()
