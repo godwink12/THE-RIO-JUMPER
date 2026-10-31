@@ -316,6 +316,7 @@ const keys = {
 let finishX = 3570
 let startTime = performance.now()
 let finalTime = null
+let hasWon = false
 
 
 // game loop
@@ -411,6 +412,7 @@ function animate() {
             requestAnimationFrame(animate)
             return
         }
+        hasWon = true
         c.fillText("YOU WIN", 500, 250)
         finalTime = elapsedTime
         c.font = "30px Arial"
@@ -501,8 +503,11 @@ addEventListener('keydown', (event) => {
 
     }
     // restart game after losing
-    if (event.key === "r" && heart === 0) {
+    if (event.key === "r" && (heart === 0 || hasWon === true)) {
         heart = 3
+        hasWon = false
+        currentLevel = 1
+        loadLevel(currentLevel)
         player.position.x = 100
         player.position.y = 100
 
