@@ -4,18 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- connect CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- website icon -->
     <link rel="icon" type="image/x-icon" href="/images/favicon-32.png">
     <title>Document</title>
 </head>
 
 <body>
+
+    <!-- navbar -->
     <nav class="navbar">
         <div class="logo">
             <p>RIO The Jumper</p>
         </div>
 
         <div>
+            <!-- page links -->
             <ul>
                 <li>
                     <a href="index.html">Home</a>
@@ -23,12 +30,16 @@
                     <a href="contact.html">Contact Us</a>
                 </li>
             </ul>
+
+            <!-- login and register buttons -->
             <button class="btn-main" id="loginBtn">
                 <a href="login.html">LOGIN</a>
             </button>
             <button class="btn-main" id="registerBtn">
                 <a href="signin.html">Register</a>
             </button>
+
+            <!-- logout button -->
             <button class="btn-main" id="logoutBtn">
                 Logout
             </button>
@@ -36,26 +47,33 @@
 
     </nav>
 
+    <!-- game section -->
     <section>
         <div class="game">
+
+            <!-- player information -->
             <div class="game-header">
                 <p id="playerName">Player: Guest</p>
                 <p>Score: <span id="score">0</span></p>
                 <p>level: <span id="levelNumber">1</span></p>
             </div>
 
+            <!-- where the game is drawn -->
             <canvas id="gameCanvas">
 
             </canvas>
         </div>
     </section>
 
-
+    <!-- footer -->
     <footer class="site-footer">
         <p>&copy; 2026 Made by Godwin Kadima</p>
     </footer>
 
+    <!-- navbar JavaScript -->
     <script src="Javascript/navbar.js"></script>
+
+    <!-- game JavaScript -->
     <script src="Javascript/game.js"></script>
 
 </body>

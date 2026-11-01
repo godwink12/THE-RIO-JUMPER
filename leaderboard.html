@@ -4,19 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- connect the CSS file -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- website icon -->
     <link rel="icon" type="image/x-icon" href="/images/favicon-32.png">
     <title>Leaderboard</title>
 </head>
 
 <body>
 
+    <!-- navigation bar -->
     <nav class="navbar">
         <div class="logo">
             <p>RIO The Jumper</p>
         </div>
 
         <div>
+            <!-- links to other pages -->
             <ul>
                 <li>
                     <a href="index.html">Home</a>
@@ -26,22 +32,29 @@
 
                 </li>
             </ul>
+
+            <!-- login and register buttons -->
             <button class="btn-main" id="loginBtn">
                 <a href="login.html">LOGIN</a>
             </button>
             <button class="btn-main" id="registerBtn">
                 <a href="signin.html">Register</a>
             </button>
+
+            <!-- logout button -->
             <button class="btn-main" id="logoutBtn">
                 Logout
             </button>
         </div>
     </nav>
 
+    <!-- leaderboard section -->
     <div class="lcontent">
         <div class="leaderboard-body">
 
             <h1>LEADER<span style="color: #FFD166;">BOARD</span></h1><br>
+
+            <!-- table to show player rankings -->
             <table>
                 <thead>
                     <tr>
@@ -51,6 +64,7 @@
                     </tr>
                 </thead>
 
+                <!-- JavaScript adds the players here -->
                 <tbody id="leaderboardData">
                    
                 </tbody>
@@ -59,11 +73,15 @@
 
     </div>
 
-
+    <!-- footer -->
     <footer class="site-footer">
         <p>&copy; 2026 Made by Godwin Kadima</p>
     </footer>
+
+    <!-- JavaScript for login and logout buttons -->
     <script src="Javascript/navbar.js"></script>
+
+    <!-- JavaScript to display the leaderboard -->
     <script src="Javascript/leaderboard.js"></script>
 </body>
 

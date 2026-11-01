@@ -4,21 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- icon libraries -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@iconscout/unicons@4.0.8/css/line.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+    <!-- connect the CSS file -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- website icon -->
     <link rel="icon" type="image/x-icon" href="/images/favicon-32.png">
     <title>Document</title>
 </head>
 
 <body>
+
+    <!-- navigation bar -->
     <nav class="navbar">
         <div class="logo">
             <p>RIO The Jumper</p>
         </div>
 
         <div>
+            <!-- links to other pages -->
             <ul>
                 <li>
                     <a href="index.html">Home</a>
@@ -28,41 +37,51 @@
 
                 </li>
             </ul>
+
+            <!-- login and register buttons -->
             <button class="btn-main" id="loginBtn">
                 <a href="login.html">LOGIN</a>
             </button>
             <button class="btn-main" id="registerBtn">
                 <a href="signin.html">Register</a>
             </button>
+
+            <!-- logout button -->
             <button class="btn-main" id="logoutBtn">
                 Logout
             </button>
         </div>
     </nav>
 
-
-
+    <!-- contact section -->
     <div class="c-container">
         <div class="contact-card">
+
+            <!-- contact title -->
             <hgroup class="contact-head">
                 <h1><span style="color: #FFD166;">Cont</span>act</h1><br>
                 <p class="subtitle">Got a question, suggestion, or found a bug? Get in touch!</p>
-
             </hgroup>
-            <div class="content">
 
+            <div class="content">
                 <hgroup>
                     <div class="connect">
                         <h2>CONNECT WITH ME</h2>
                         <p>Follow my projects and updates.</p>
                     </div>
+
+                    <!-- social media links -->
                     <div class="ico">
                         <a href="https://github.com/godwink12"><i class="uil uil-github"></i></a>
                         <a href="https://x.com/GodwinKadima"><i class="uil uil-twitter"></i></a>
                         <a href="https://www.linkedin.com/in/godwin-kadima-564a67362/"><i
                                 class="uil uil-linkedin"></i></a>
                     </div>
+
+                    <!-- location and Google Maps -->
                     <h2 style="position: relative; left: 360px; top: -40px; color: #FFD166;">OUR LOCATION</h2>
+
+                    <!-- show the location using an iframe -->
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28903.04149102004!2d55.13086182313858!3d25.10591682395302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b6b695079cf%3A0x39837c77fd4e2851!2sMiddlesex%20University%20Dubai%20-%20Main%20Campus!5e0!3m2!1sen!2sae!4v1790954571532!5m2!1sen!2sae"
                         width="200" height="150" style="border:0;" allowfullscreen="" loading="lazy"
@@ -70,6 +89,7 @@
             </div>
         </div>
 
+        <!-- about us section -->
         <div class="feedback-card">
             <h1>About <span style="color: #FFD166;">Us</span></h1>
             <div class="fcontent">
@@ -81,13 +101,14 @@
         </div>
     </div>
 
-
-
+    <!-- footer -->
     <footer class="site-footer">
         <p>&copy; 2026 Made by Godwin Kadima</p>
     </footer>
 
+    <!-- JavaScript for login and logout buttons -->
     <script src="Javascript/navbar.js"></script>
+
 </body>
 
 </html>

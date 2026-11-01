@@ -4,19 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- connect the CSS file -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- website icon -->
     <link rel="icon" type="image/x-icon" href="/images/favicon-32.png">
     <title>Document</title>
 </head>
 
-
 <body>
+
+    <!-- navigation bar -->
     <nav class="navbar">
         <div class="logo">
             <p>RIO The Jumper</p>
         </div>
 
         <div>
+            <!-- links to other pages -->
             <ul>
                 <li>
                     <a href="index.html">Home</a>
@@ -25,50 +31,69 @@
                     <a href="game.html">Game</a>
                 </li>
             </ul>
+
+            <!-- login and register buttons -->
             <button class="btn-main" id="loginBtn">
                 <a href="login.html">LOGIN</a>
             </button>
             <button class="btn-main" id="registerBtn">
                 <a href="signin.html">Register</a>
             </button>
+
+            <!-- logout button -->
             <button class="btn-main" id="logoutBtn">
                 Logout
             </button>
         </div>
     </nav>
 
+    <!-- game preview section -->
     <section>
         <div class="game">
+
+            <!-- show player information -->
             <div class="game-header">
                 <p>Player: Guest</p>
                 <p>Score: 0</p>
                 <p>level: 1</p>
             </div>
+
+            <!-- button to open the game -->
             <button><a href="game.html">Play</a></button>
         </div>
     </section>
 
+    <!-- game instructions -->
     <section>
         <div class="instruction">
             <h1>Game Instruction</h1>
         </div>
+
         <div class="inst-card">
             <div class="inst">
+
+                <!-- left and right movement -->
                 <div class="mv-btn">
                     <span class="key">&larr;</span>
                     <span class="key">&rarr;</span>
                     <p>Move</p>
                 </div><br>
+
+                <!-- jump key -->
                 <div class="J-btn">
                     <span class="key">&uarr;</span>
                     <p>Jump</p>
                 </div><br>
+
+                <!-- open key -->
                 <div class="collect">
                     <span class="key">E</span>
                     <p>
                         Open
                     </p>
                 </div><br>
+
+                <!-- restart key -->
                 <div class="Rbtn">
                     <span class="key">R</span>
                     <p>Restart</p>
@@ -76,15 +101,21 @@
             </div>
 
             <hr style="border-color: rgba(128, 128, 128, 0.279);">
+
+            <!-- explain the goal of the game -->
             <p class="desc"><span style="color: #FFD166;">Goal:</span> Collect coins, avoid enemies, and reach the end
                 of the level to win. Climb onto enemies from above to defeat them.</p>
         </div>
     </section>
 
+    <!-- bottom of the website -->
     <footer class="site-footer">
         <p>&copy; 2026 Made by Godwin Kadima</p>
     </footer>
+
+    <!-- connect the navbar JavaScript -->
     <script src="Javascript/navbar.js"></script>
+
 </body>
 
 </html>

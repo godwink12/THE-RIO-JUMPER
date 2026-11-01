@@ -14,6 +14,7 @@ const gravity = 1.5 // make the player fall down
 // player class
 class Player {
 
+    // set up the player when the game starts
     constructor() {
         // player starting position
         this.position = {
@@ -85,6 +86,7 @@ class Player {
         this.draw()
 
         // gravity
+        // add gravity so the player falls
         this.velocity.y += gravity
     }
 }
@@ -124,6 +126,7 @@ class Enemy {
 
         this.draw() // the enemy 
 
+        // turn the enemy around at the end of its path
         if (this.position.x >= this.maxX) {
             this.velocity.x = -2
         } else if (this.position.x <= this.minX) {
@@ -190,11 +193,13 @@ class Platform {
                 c.drawImage(this.image, this.frame, this.row, this.tileWidth, this.tileHeight, this.position.x - cameraX + x, this.position.y, tileSize, this.height)
             }
         } else if (currentLevel === 3) {
+            // wait until the platform image is ready
             if (!this.image.complete || this.image.naturalWidth === 0) return
 
             let tileSize = 100
 
             for (let x = 0; x < this.width; x += tileSize) {
+                // avoid drawing past the end of the platform
                 let remainingWidth = Math.min(tileSize, this.width - x)
 
                 c.drawImage(
@@ -255,6 +260,7 @@ let currentLevel = 1
 const loggedInUsrusername = sessionStorage.getItem('loggedInUsrusername')
 document.querySelector('#playerName').textContent = "Player: " + (loggedInUsrusername || "Guest")
 
+// load the platforms, enemies and coins for a level
 function loadLevel(level) {
     level1Music.pause()
     level2Music.pause()
@@ -475,6 +481,7 @@ function animate() {
     c.drawImage(background, 0, 0, canvas.width, canvas.height)
 
     // Timer
+    // calculate how many seconds the player has played
     let elapsedTime = (performance.now() - startTime) / 1000
     c.font = "25px Arial"
     c.fillStyle = "black"
@@ -485,6 +492,7 @@ function animate() {
     // update player
     player.update()
     console.log(player.position.y)
+    // move the camera with the player, but not past the start
     cameraX = Math.max(0, player.position.x - canvas.width / 2)
 
     // display number of hearts
@@ -511,6 +519,7 @@ function animate() {
         platform[i].draw()
 
         // stop player from falling through platform
+        // check if the player is landing on top of a platform
         if (player.position.y + player.height <= platform[i].position.y && player.position.y + player.height + player.velocity.y >= platform[i].position.y && player.position.x + player.width >= platform[i].position.x && player.position.x <= platform[i].position.x + platform[i].width) {
             player.velocity.y = 0
         }
@@ -522,6 +531,7 @@ function animate() {
         if (coin[i].isCollected === false) {
 
             // check if player touches coin
+            // check if the player touches a coin
             if (player.position.y + player.height >= coin[i].position.y && player.position.y <= coin[i].position.y + coin[i].height && player.position.x + player.width >= coin[i].position.x && player.position.x <= coin[i].position.x + coin[i].width) {
 
                 coinSound.play()
@@ -538,12 +548,14 @@ function animate() {
     c.fillStyle = "white"
     c.fillRect(finishX - cameraX, 300, 10, 130)
 
+    // assume all coins are collected until we find one left
     let allCoinsCollected = true
     for (let i = 0; i < coin.length; i++) {
         if (coin[i].isCollected === false) {
             allCoinsCollected = false
         }
     }
+    // only finish when all coins are collected and player reaches the line
     if (allCoinsCollected && player.position.x + player.width >= finishX && player.position.x <= finishX + 10 && player.position.y + player.height >= 300 && player.position.y <= 430) {
         c.font = "60px Arial"
         c.textAlign = "center"
@@ -584,8 +596,10 @@ function animate() {
             score: score,
             time: finalTime
         }
+        // look for this player in the saved leaderboard
         const existingPlayer = leaderboard.find(player => player.username === loggedInUsrusername)
         if (existingPlayer) {
+            // only replace their record if the new time is faster
             if (finalTime < existingPlayer.time) {
                 existingPlayer.time = finalTime
                 existingPlayer.score = score
@@ -593,6 +607,7 @@ function animate() {
         } else {
             leaderboard.push(newResult)
         }
+        // save the updated leaderboard in the browser
         localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard))
         c.font = "30px Arial"
         c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310)
@@ -610,6 +625,7 @@ function animate() {
                 if (canTakeDamage === true) {
                     heart -= 1
                     canTakeDamage = false // player don't take damage after getting hit
+                    // let the player take damage again after one second
                     setTimeout(() => {
                         canTakeDamage = true
                     }, 1000)
@@ -638,6 +654,7 @@ function animate() {
     }
 
 
+    // ask the browser to draw the next frame
     requestAnimationFrame(animate) // keep game running
 }
 
@@ -696,6 +713,7 @@ addEventListener('keydown', (event) => {
         cameraX = 0
     }
     // restart game after losing
+    // restart only after winning or losing
     if (event.key === "r" && (heart === 0 || hasWon === true)) {
         heart = 3
         hasWon = false
