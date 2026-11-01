@@ -252,10 +252,19 @@ let canTakeDamage = true // player can take damage
 let gameActive = false // check if game started
 let cameraX = 0 // direct camera
 let currentLevel = 1
+const loggedInUsrusername = sessionStorage.getItem('loggedInUsrusername')
+document.querySelector('#playerName').textContent = "Player: " + (loggedInUsrusername || "Guest")
 
 function loadLevel(level) {
+    level1Music.pause()
+    level2Music.pause()
+    level3Music.pause()
+    level1Music.currentTime = 0
+    level2Music.currentTime = 0
+    level3Music.currentTime = 0
     document.querySelector("#levelNumber").textContent = level
     if (level === 1) {
+        level1Music.play()
         platform = [
             // Air platform
             new Platform(200, 290, 200, 40),
@@ -288,6 +297,7 @@ function loadLevel(level) {
 
         background.src = 'images/background0.png'
     } else if (level === 2) {
+        level2Music.play()
         platform = [ // main ground
             new Platform(-14, 440, 1200, 90),
             new Platform(1386, 440, 800, 90),
@@ -327,6 +337,7 @@ function loadLevel(level) {
         finishX = 5000
         background.src = 'images/background1.png'
     } else if (level === 3) {
+        level3Music.play()
         platform = [
             // MAIN GROUND — volcanic islands
             new Platform(-14, 440, 950, 90),
@@ -414,27 +425,12 @@ let enemy = [ //new Enemy(200, 400),
 
 // create platforms
 let platform = [
-    // Air platform
-    // new Platform(200, 290, 200, 40),
-    //new Platform(420, 179, 200, 40),
-    //new Platform(670, 300, 200, 40),
-    //new Platform(1590, 250, 490, 40),
-    //new Platform(2256, 179, 200, 40),
-    //new Platform(2590, 250, 490, 40),
 
-    // main ground
-    //new Platform(-14, 440, 1200, 90),
-    //new Platform(1255, 420, 1200, 90),
-    //new Platform(3255, 420, 1200, 90),
 ]
 
 // create coins
 let coin = [
-    //new Coin(300, 200),
-    //new Coin(600, 50),
-    //new Coin(500, 390),
-    //new Coin(2332, 120),
-    //new Coin(2872, 120),
+
 ]
 
 // check which keys are pressed
@@ -451,8 +447,25 @@ let finishX = 3570
 let startTime = performance.now()
 let finalTime = null
 let hasWon = false
-
-
+// sounds
+const coinSound = new Audio('sounds/coin.mp3')
+const jumpSound = new Audio('sounds/jump.mp3')
+const damageSound = new Audio('sounds/damage.mp3')
+const victorySound = new Audio('sounds/victory.mp3')
+const gameOverSound = new Audio('sounds/game_over.mp3')
+// music
+//Level 1 Music
+const level1Music = new Audio('sounds/music/level1_mountains.mp3')
+level1Music.loop = true
+level1Music.volume = 0.3
+// Level 2 music
+const level2Music = new Audio('sounds/music/level2_city.mp3')
+level2Music.loop = true
+level2Music.volume = 0.3
+// Level 3 music
+const level3Music = new Audio('sounds/music/level3_volcano.mp3')
+level3Music.loop = true
+level3Music.volume = 0.3
 // game loop
 function animate() {
 
@@ -511,6 +524,8 @@ function animate() {
             // check if player touches coin
             if (player.position.y + player.height >= coin[i].position.y && player.position.y <= coin[i].position.y + coin[i].height && player.position.x + player.width >= coin[i].position.x && player.position.x <= coin[i].position.x + coin[i].width) {
 
+                coinSound.play()
+
                 score++ // add 1 point
                 document.querySelector('#score').textContent = score // show score
                 coin[i].isCollected = true // remove coin
@@ -560,8 +575,25 @@ function animate() {
 
         }
         hasWon = true
+        victorySound.play()
         c.fillText("YOU WIN", 500, 250)
         finalTime = elapsedTime
+        let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || []
+        const newResult = {
+            username: loggedInUsrusername,
+            score: score,
+            time: finalTime
+        }
+        const existingPlayer = leaderboard.find(player => player.username === loggedInUsrusername)
+        if (existingPlayer) {
+            if (finalTime < existingPlayer.time) {
+                existingPlayer.time = finalTime
+                existingPlayer.score = score
+            }
+        } else {
+            leaderboard.push(newResult)
+        }
+        localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard))
         c.font = "30px Arial"
         c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310)
 
@@ -595,8 +627,10 @@ function animate() {
         cameraX = 0
 
         heart -= 1
+        damageSound.play()
     }
     if (heart === 0) {
+        gameOverSound.play()
         c.font = "60px Arial"
         c.textAlign = "center"
         c.fillText("GAME OVER", 500, 250) // Display Game over text
@@ -697,6 +731,7 @@ addEventListener('keyup', ({
         case 38:
             console.log('Up')
             player.velocity.y -= 20
+            jumpSound.play()
             break
         case 40:
             console.log('down')
