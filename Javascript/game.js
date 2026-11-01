@@ -149,16 +149,66 @@ class Platform {
 
         // Platform image
         this.image = new Image()
-        this.image.src = 'images/tileset 1 - 1.png'
+        if (currentLevel === 1) {
+            this.image.src = 'images/tileset 1 - 1.png'
+        } else if (currentLevel === 2) {
+            this.image.src = 'images/concrete.png'
+            this.frame = 0
+            this.row = 0
+            this.tileWidth = 128
+            this.tileHeight = 128
+        } else if (currentLevel === 3) {
+            this.image.src = 'images/volcanic.png'
+
+            this.frame = 0
+            this.row = 0
+            this.tileWidth = 0
+            this.tileHeight = 0
+
+            this.image.onload = () => {
+                this.tileWidth = this.image.naturalWidth
+                this.tileHeight = this.image.naturalHeight
+            }
+        }
 
         // used for platform
         this.frame = 0
         this.row = 0
+
+        this.tileWidth = 94
+        this.tileHeight = 94
     }
 
     // draw platform image
     draw() {
-        c.drawImage(this.image, this.frame, this.row, 94, 94, this.position.x - cameraX, this.position.y, this.width, this.height)
+        if (currentLevel === 1) {
+            c.drawImage(this.image, this.frame, this.row, this.tileWidth, this.tileHeight, this.position.x - cameraX, this.position.y, this.width, this.height)
+
+        } else if (currentLevel === 2) {
+            let tileSize = 100
+            for (let x = 0; x < this.width; x += tileSize) {
+                c.drawImage(this.image, this.frame, this.row, this.tileWidth, this.tileHeight, this.position.x - cameraX + x, this.position.y, tileSize, this.height)
+            }
+        } else if (currentLevel === 3) {
+            if (!this.image.complete || this.image.naturalWidth === 0) return
+
+            let tileSize = 100
+
+            for (let x = 0; x < this.width; x += tileSize) {
+                let remainingWidth = Math.min(tileSize, this.width - x)
+
+                c.drawImage(
+                    this.image,
+                    0, 0,
+                    this.image.naturalWidth * (remainingWidth / tileSize),
+                    this.image.naturalHeight,
+                    this.position.x - cameraX + x,
+                    this.position.y,
+                    remainingWidth,
+                    this.height
+                )
+            }
+        }
     }
 }
 
@@ -177,13 +227,17 @@ class Coin {
 
         // check if coin was collected
         this.isCollected = false
+
+        // coin image
+        this.image = new Image()
+        this.image.src = 'images/coin.png'
     }
 
     // draw coin if not collected
     draw() {
         if (this.isCollected === false) {
-            c.fillStyle = 'yellow'
-            c.fillRect(this.position.x - cameraX, this.position.y, this.width, this.height)
+
+            c.drawImage(this.image, this.position.x - cameraX, this.position.y, this.width, this.height)
         }
     }
 }
@@ -231,6 +285,8 @@ function loadLevel(level) {
         ]
 
         finishX = 3570
+
+        background.src = 'images/background0.png'
     } else if (level === 2) {
         platform = [ // main ground
             new Platform(-14, 440, 1200, 90),
@@ -269,7 +325,85 @@ function loadLevel(level) {
         ]
 
         finishX = 5000
+        background.src = 'images/background1.png'
+    } else if (level === 3) {
+        platform = [
+            // MAIN GROUND — volcanic islands
+            new Platform(-14, 440, 950, 90),
+            new Platform(1200, 440, 700, 90),
+            new Platform(2150, 420, 650, 90),
+            new Platform(3050, 440, 600, 90),
+            new Platform(3950, 420, 650, 90),
+            new Platform(4900, 440, 850, 90),
+            new Platform(6050, 420, 900, 90),
 
+            // AIR PLATFORMS — volcanic stepping stones
+            new Platform(300, 310, 200, 40),
+            new Platform(650, 210, 180, 40),
+
+            // First lava crossing
+            new Platform(950, 340, 180, 40),
+            new Platform(1120, 270, 180, 40),
+
+            // Second section
+            new Platform(1450, 310, 200, 40),
+            new Platform(1750, 220, 180, 40),
+            new Platform(1940, 320, 180, 40),
+
+            // Second lava crossing
+            new Platform(2350, 290, 200, 40),
+            new Platform(2650, 200, 180, 40),
+            new Platform(2850, 310, 180, 40),
+
+            // Third section
+            new Platform(3250, 300, 200, 40),
+            new Platform(3550, 210, 180, 40),
+            new Platform(3750, 330, 180, 40),
+
+            // Fourth section
+            new Platform(4200, 290, 200, 40),
+            new Platform(4500, 200, 180, 40),
+            new Platform(4700, 310, 180, 40),
+
+            // Final volcanic challenge
+            new Platform(5100, 300, 200, 40),
+            new Platform(5450, 210, 180, 40),
+            new Platform(5800, 320, 200, 40),
+            new Platform(6150, 290, 200, 40),
+            new Platform(6500, 200, 180, 40),
+        ]
+
+        enemy = [
+            new Enemy(300, 400, 200, 750),
+            new Enemy(1400, 400, 1300, 1750),
+            new Enemy(2300, 380, 2200, 2650),
+            new Enemy(3200, 400, 3150, 3550),
+            new Enemy(4100, 380, 4050, 4500),
+            new Enemy(5100, 400, 5000, 5550),
+            new Enemy(6250, 380, 6150, 6700),
+        ]
+
+        coin = [
+            new Coin(380, 260),
+            new Coin(730, 160),
+            new Coin(1030, 290),
+            new Coin(1530, 260),
+            new Coin(1830, 170),
+            new Coin(2430, 240),
+            new Coin(2730, 150),
+            new Coin(3330, 250),
+            new Coin(3630, 160),
+            new Coin(4280, 240),
+            new Coin(4580, 150),
+            new Coin(5180, 250),
+            new Coin(5530, 160),
+            new Coin(6230, 240),
+            new Coin(6580, 150),
+        ]
+
+        finishX = 6700
+
+        background.src = 'images/background2.png'
     }
 }
 
@@ -411,6 +545,19 @@ function animate() {
 
             requestAnimationFrame(animate)
             return
+        } else if (currentLevel === 2) {
+            currentLevel += 1
+            loadLevel(currentLevel)
+            player.position.x = 100
+            player.position.y = 100
+            player.velocity.x = 0
+            player.velocity.y = 0
+
+            cameraX = 0
+
+            requestAnimationFrame(animate)
+            return
+
         }
         hasWon = true
         c.fillText("YOU WIN", 500, 250)
@@ -501,6 +648,18 @@ addEventListener('keydown', (event) => {
         player.velocity.y = 0
         cameraX = 0
 
+    }
+
+    if (event.key === "3") {
+        currentLevel = 3
+
+        loadLevel(currentLevel)
+
+        player.position.x = 100
+        player.position.y = 100
+        player.velocity.x = 0
+        player.velocity.y = 0
+        cameraX = 0
     }
     // restart game after losing
     if (event.key === "r" && (heart === 0 || hasWon === true)) {
