@@ -1,10 +1,11 @@
 // get leaderboard data
 let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || []
+
 // remove players without a name
 leaderboard = leaderboard.filter(player => player.username)
 
-// put the fastest players first
-leaderboard.sort((player1, player2) => player1.time - player2.time)
+// put players with the highest score first
+leaderboard.sort((player1, player2) => player2.score - player1.score)
 
 // get the table
 const leaderboardBody = document.querySelector('#leaderboardData')
@@ -22,16 +23,16 @@ leaderboard.forEach((player, index) => {
     // player name
     const playerCell = document.createElement('td')
     playerCell.textContent = player.username
-    // PLAYER SCORE
+
+    // player score
     const scoreCell = document.createElement('td')
-    scoreCell.textContent = player.score
+    scoreCell.textContent = player.score || 0
 
     // put everything in the row
     row.appendChild(rankCell)
     row.appendChild(playerCell)
     row.appendChild(scoreCell)
 
-
     // put the row in the table
     leaderboardBody.appendChild(row)
-});
+})

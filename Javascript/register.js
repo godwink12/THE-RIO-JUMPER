@@ -1,4 +1,3 @@
-
 // regex
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -40,8 +39,6 @@ function processInput(){
         hasError = true;
     }
 
-    
-
     if(hasError) return;
 
     storeUser();
@@ -55,14 +52,28 @@ function storeUser(){
     usrObj.email = document.getElementById("EmailInput").value;
     usrObj.address = document.getElementById("AddressInput").value;
 
-    if ( localStorage.getItem(usrObj.username) !== null){
-       document.getElementById("Result").innerHTML = "<b>Username already exists!!!</b>"
+    // check if username already exists
+    if (localStorage.getItem(usrObj.username) !== null){
+       document.getElementById("Result").innerHTML = "<b>Username already exists!!!</b>";
 
-       return
+       return;
     }
-    //Store user
+
+    // store user
     localStorage[usrObj.username] = JSON.stringify(usrObj);
 
-    //Inform user of result
+    // get leaderboard
+    let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || [];
+
+    // add new player with 0 points
+    leaderboard.push({
+        username: usrObj.username,
+        score: 0
+    });
+
+    // save leaderboard
+    localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard));
+
+    // inform user of result
     document.getElementById("Result").innerHTML = "<b>Registration successful.</b>";
 }

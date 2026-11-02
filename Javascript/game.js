@@ -448,25 +448,37 @@ let startTime = performance.now()
 let finalTime = null
 let hasWon = false
 // save the player's score and time
+// save player score
 function saveResult() {
-    // guests are not added to the leaderboard
-    if (!loggedInUsrusername) return
 
+    // only save logged in players
+    if (loggedInUsrusername === null) return
+
+    // get leaderboard
     let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || []
-    const existingPlayer = leaderboard.find(player => player.username === loggedInUsrusername)
+
+    // find the player
+    const existingPlayer = leaderboard.find(
+        player => player.username === loggedInUsrusername
+    )
 
     if (existingPlayer) {
-        // keep the highest score, or faster time for the same score
-        if (score > existingPlayer.score ||
-            (score === existingPlayer.score && (existingPlayer.time === null || finalTime < existingPlayer.time))) {
+
+        // save the highest score
+        if (score > existingPlayer.score) {
             existingPlayer.score = score
-            existingPlayer.time = finalTime
         }
+
     } else {
-        // add the player if they are not there yet
-        leaderboard.push({ username: loggedInUsrusername, score: score, time: finalTime })
+
+        // add player if not found
+        leaderboard.push({
+            username: loggedInUsrusername,
+            score: score
+        })
     }
 
+    // save leaderboard
     localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard))
 }
 
