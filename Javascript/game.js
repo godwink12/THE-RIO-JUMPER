@@ -11,22 +11,26 @@ background.src = 'images/background0.png'
 
 const gravity = 1.5 // make the player fall down
 
-// player class
-class Player {
+// parent class for player and enemies
+class Character {
+    constructor(x, y, speedX, speedY) {
+        this.position = { x: x, y: y }
+        this.velocity = { x: speedX, y: speedY }
+    }
+
+    // move the character
+    move() {
+        this.position.x += this.velocity.x
+        this.position.y += this.velocity.y
+    }
+}
+
+// player gets movement from Character
+class Player extends Character {
 
     // set up the player when the game starts
     constructor() {
-        // player starting position
-        this.position = {
-            x: 100,
-            y: 100,
-        }
-
-        // player movement speed
-        this.velocity = {
-            x: 0,
-            y: 0
-        }
+        super(100, 100, 0, 0)
 
         // player size
         this.width = 99
@@ -49,9 +53,8 @@ class Player {
 
     // update player movement and animation
     update() {
-        // move the player
-        this.position.x += this.velocity.x
-        this.position.y += this.velocity.y
+        // move using the parent class
+        this.move()
 
         // count frames for animation
         this.frameCounter++
@@ -93,24 +96,16 @@ class Player {
 
 // Enemy Class
 
-class Enemy {
+// enemy also gets movement from Character
+class Enemy extends Character {
     constructor(x, y, minX, maxX) {
-        this.position = {
-            x: x,
-            y: y
-        }
+        super(x, y, 2, 0)
         this.minX = minX
         this.maxX = maxX
 
         // enemy size
         this.width = 59
         this.height = 40
-        // enemy movement speed
-        this.velocity = {
-            x: 2,
-            y: 0
-        }
-        // 
         this.isDefeated = false
     }
 
@@ -120,9 +115,8 @@ class Enemy {
     }
 
     update() {
-        // enemy move
-        this.position.x += this.velocity.x
-        this.position.y += this.velocity.y
+        // move using the parent class
+        this.move()
 
         this.draw() // the enemy 
 
@@ -453,6 +447,29 @@ let finishX = 3570
 let startTime = performance.now()
 let finalTime = null
 let hasWon = false
+// save the player's score and time
+function saveResult() {
+    // guests are not added to the leaderboard
+    if (!loggedInUsrusername) return
+
+    let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || []
+    const existingPlayer = leaderboard.find(player => player.username === loggedInUsrusername)
+
+    if (existingPlayer) {
+        // keep the highest score, or faster time for the same score
+        if (score > existingPlayer.score ||
+            (score === existingPlayer.score && (existingPlayer.time === null || finalTime < existingPlayer.time))) {
+            existingPlayer.score = score
+            existingPlayer.time = finalTime
+        }
+    } else {
+        // add the player if they are not there yet
+        leaderboard.push({ username: loggedInUsrusername, score: score, time: finalTime })
+    }
+
+    localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard))
+}
+
 // sounds
 const coinSound = new Audio('sounds/coin.mp3')
 const jumpSound = new Audio('sounds/jump.mp3')
@@ -590,32 +607,15 @@ function animate() {
         victorySound.play()
         c.fillText("YOU WIN", 500, 250)
         finalTime = elapsedTime
-        let leaderboard = JSON.parse(localStorage.getItem('rioLeaderboard')) || []
-        const newResult = {
-            username: loggedInUsrusername,
-            score: score,
-            time: finalTime
-        }
-        // look for this player in the saved leaderboard
-        const existingPlayer = leaderboard.find(player => player.username === loggedInUsrusername)
-        if (existingPlayer) {
-            // only replace their record if the new time is faster
-            if (finalTime < existingPlayer.time) {
-                existingPlayer.time = finalTime
-                existingPlayer.score = score
-            }
-        } else {
-            leaderboard.push(newResult)
-        }
-        // save the updated leaderboard in the browser
-        localStorage.setItem('rioLeaderboard', JSON.stringify(leaderboard))
+        // save the result when the player wins
+        saveResult()
         c.font = "30px Arial"
         c.fillText("Time:" + finalTime.toFixed(1) + "s", 500, 310)
 
         return
     }
 
-    // check enemy collision
+    //check enemy collision
     for (i = 0; i < enemy.length; i++) {
         enemy[i].update()
 
@@ -624,8 +624,8 @@ function animate() {
 
                 if (canTakeDamage === true) {
                     heart -= 1
-                    canTakeDamage = false // player don't take damage after getting hit
-                    // let the player take damage again after one second
+                    canTakeDamage = false //player don't take damage after getting hit
+                    //player take damage again after one second
                     setTimeout(() => {
                         canTakeDamage = true
                     }, 1000)
@@ -645,7 +645,10 @@ function animate() {
         heart -= 1
         damageSound.play()
     }
-    if (heart === 0) {
+    if (heart <= 0) {
+        // save coins and time even when the player loses
+        finalTime = elapsedTime
+        saveResult()
         gameOverSound.play()
         c.font = "60px Arial"
         c.textAlign = "center"
