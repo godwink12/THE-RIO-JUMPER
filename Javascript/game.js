@@ -120,7 +120,7 @@ class Enemy extends Character {
 
         this.draw() // the enemy 
 
-        // turn the enemy around at the end of its path
+        // turn the enemy around at the end 
         if (this.position.x >= this.maxX) {
             this.velocity.x = -2
         } else if (this.position.x <= this.minX) {
